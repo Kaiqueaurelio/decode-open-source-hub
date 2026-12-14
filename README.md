@@ -1,154 +1,75 @@
-# Decode Launcher & Open Source Hub
+# Decode Apps — Open Source Hub
 
 [![Decode Launcher CI](https://github.com/Kaiqueaurelio/decode-open-source-hub/actions/workflows/launcher-ci.yml/badge.svg)](https://github.com/Kaiqueaurelio/decode-open-source-hub/actions/workflows/launcher-ci.yml)
 [![Catalog checks](https://github.com/Kaiqueaurelio/decode-open-source-hub/actions/workflows/catalog-check.yml/badge.svg)](https://github.com/Kaiqueaurelio/decode-open-source-hub/actions/workflows/catalog-check.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Rust](https://img.shields.io/badge/Rust-stable-orange.svg?logo=rust)](https://www.rust-lang.org/)
 
-**Catálogo web responsivo e código-fonte do Decode Launcher nativo em Rust, reunindo a suíte de aplicativos criativos open source sob a identidade Decode.**
+## Dezesseis apps. Uma suíte.
 
-Este repositório reúne o catálogo informativo e o código-fonte do **Decode Launcher**, com identidade própria e paridade funcional com a suíte de aplicativos. Consulte a [matriz de paridade funcional](docs/decode-launcher-parity.md) para detalhes técnicos de cada componente.
+Edição de imagens, ilustração vetorial, vídeo, fotografia e RAW, PDFs, motion graphics, diagramação, design de interfaces, áudio, processamento de texto, apresentações, CAD, planilhas e criação com IA. Aplicativos nativos e open source da **Decode Analytics**, construídos em Rust e gratuitos — edições mantidas neste monorepo a partir de código aberto, com licenças e atribuições preservadas em cada app.
 
-## 📥 Baixar o Decode Launcher (Hub Oficial)
-
-O **Decode Launcher** é o aplicativo oficial para gerenciar, instalar e manter atualizada toda a suíte de softwares criativos Decode no seu computador (com atualizações automáticas via GitHub Releases). No Linux, baixe o AppImage para escolher uma pasta de instalação personalizada em Configurações; novos aplicativos serão instalados nessa pasta em formato AppImage.
+**Recomendado:** o **Decode Launcher** instala os aplicativos da suíte e mantém todos atualizados. Cada app também tem seus próprios pacotes na [página de releases](https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/latest).
 
 <p align="center">
-  <a href="https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/download/v0.9.0/decode-launcher.exe">
-    <img src="https://img.shields.io/badge/Windows%20Installer-.exe-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="Download Windows .exe">
-  </a>
-  &nbsp;
-  <a href="https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/download/v0.9.0/decode-launcher-windows-x64.zip">
-    <img src="https://img.shields.io/badge/Windows%20Portable-.zip-238636?style=for-the-badge&logo=windows&logoColor=white" alt="Download Windows Portable .zip">
-  </a>
-  &nbsp;
-  <a href="https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/download/v0.9.0/decode-launcher-linux-x86_64.tar.gz">
-    <img src="https://img.shields.io/badge/Linux%20x86__64-.tar.gz-FCC624?style=for-the-badge&logo=linux&logoColor=black" alt="Download Linux .tar.gz">
-  </a>
-  &nbsp;
-  <a href="https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/latest/download/decode-launcher-linux-x86_64.AppImage">
-    <img src="https://img.shields.io/badge/Linux%20AppImage-Custom%20folder-FCC624?style=for-the-badge&logo=linux&logoColor=black" alt="Download Linux AppImage for a custom installation folder">
-  </a>
-  &nbsp;
-  <a href="https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/download/v0.9.0/decode-launcher-macos.tar.gz">
-    <img src="https://img.shields.io/badge/macOS%20Universal-.tar.gz-000000?style=for-the-badge&logo=apple&logoColor=white" alt="Download macOS .tar.gz">
-  </a>
+  <a href="https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/latest/download/decode-launcher.exe"><img src="https://img.shields.io/badge/Decode%20Launcher-Windows%20.exe-101014?style=for-the-badge&logo=windows&logoColor=white" alt="Baixar Decode Launcher para Windows"></a>
+  <a href="https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/latest/download/decode-launcher-windows-x64.zip"><img src="https://img.shields.io/badge/Windows-Port%C3%A1til%20.zip-238636?style=for-the-badge&logo=windows&logoColor=white" alt="Baixar Decode Launcher portátil para Windows"></a>
+  <a href="https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/latest/download/decode-launcher-linux-x86_64.AppImage"><img src="https://img.shields.io/badge/Linux-AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black" alt="Baixar Decode Launcher AppImage para Linux"></a>
+  <a href="https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/latest/download/decode-launcher-macos.tar.gz"><img src="https://img.shields.io/badge/macOS-.tar.gz-000000?style=for-the-badge&logo=apple&logoColor=white" alt="Baixar Decode Launcher para macOS"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/tag/v0.9.0">
-    <img src="https://img.shields.io/badge/GitHub%20Release-v0.9.0-8957e5?style=flat-square&logo=github&logoColor=white" alt="GitHub Release v0.9.0">
-  </a>
-  &nbsp;
-  <a href="https://decode-open-source-hub.vercel.app">
-    <img src="https://img.shields.io/badge/Cat%C3%A1logo%20Web-Online-00C7B7?style=flat-square&logo=vercel&logoColor=white" alt="Catálogo Web Online">
-  </a>
-  &nbsp;
-  <a href="https://github.com/Kaiqueaurelio/decode-open-source-hub/archive/refs/heads/main.zip">
-    <img src="https://img.shields.io/badge/C%C3%B3digo--Fonte-.ZIP-gray?style=flat-square&logo=github" alt="Código-Fonte Completo">
-  </a>
+  <a href="https://decode-open-source-hub.vercel.app"><img src="https://img.shields.io/badge/Cat%C3%A1logo%20Web-Online-00C7B7?style=flat-square&logo=vercel&logoColor=white" alt="Catálogo Web Online"></a>
+  <a href="https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/latest"><img src="https://img.shields.io/badge/GitHub-Release%20mais%20recente-8957e5?style=flat-square&logo=github&logoColor=white" alt="Release mais recente"></a>
+  <a href="https://github.com/Kaiqueaurelio/decode-open-source-hub/archive/refs/heads/main.zip"><img src="https://img.shields.io/badge/C%C3%B3digo--Fonte-.ZIP-gray?style=flat-square&logo=github" alt="Código-fonte completo"></a>
 </p>
 
-### Detalhes dos Pacotes Oficiais:
+> No Linux, o AppImage permite escolher uma pasta de instalação personalizada em Configurações; novos aplicativos serão instalados nessa pasta em formato AppImage. O Launcher está em estágio **early alpha** — confira a [release mais recente](https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/latest) antes de baixar.
 
-| Sistema Operacional | Formato | Botão de Download Direto | Instruções Rápidas |
-| :--- | :--- | :--- | :--- |
-| **🪟 Windows (Instalador)** | `.exe` | [**⬇️ Baixar (.exe)**](https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/download/v0.9.0/decode-launcher.exe) | Execute o instalador no Windows 10/11. |
-| **🪟 Windows (Portátil)** | `.zip` | [**⬇️ Baixar (.zip)**](https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/download/v0.9.0/decode-launcher-windows-x64.zip) | Extraia o arquivo e execute direto sem instalar. |
-| **🐧 Linux (AppImage)** | `.AppImage` | [**⬇️ Baixar AppImage**](https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/latest/download/decode-launcher-linux-x86_64.AppImage) | Execute o AppImage; escolha a pasta personalizada em Configurações. |
-| **🐧 Linux (x86_64)** | `.tar.gz` | [**⬇️ Baixar (.tar.gz)**](https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/download/v0.9.0/decode-launcher-linux-x86_64.tar.gz) | Extraia e rode o executável `decode-launcher`. |
-| **🍎 macOS (Intel / Apple Silicon)** | `.tar.gz` | [**⬇️ Baixar (.tar.gz)**](https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/download/v0.9.0/decode-launcher-macos.tar.gz) | Extraia e execute no macOS. |
+## A linha
 
-> 💡 **Instalação rápida no terminal Linux:**
-> ```bash
-> curl -sL https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/download/v0.9.0/decode-launcher-linux-x86_64.tar.gz | tar -xz
-> ./decode-launcher
-> ```
+| Nº | Categoria | Aplicativo | O que faz | Estágio | Disponibilidade | Plataformas | Código-fonte |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 01 | Editor de imagens | **Decode Photo** | O editor de imagens open source que você já sabe usar. | Alpha inicial | Instaladores prontos | Windows · Linux | [apps/decode-photo](apps/decode-photo/) |
+| 02 | Ilustração vetorial | **Decode Vector** | Ilustração vetorial rápida e open source, em Rust puro. | Em desenvolvimento | Instaladores prontos | Windows · Linux | [apps/decode-vector](apps/decode-vector/) |
+| 03 | Editor de vídeo | **Decode Film** | Edição de vídeo profissional e open source, em Rust. | Em desenvolvimento | Instaladores prontos | Windows · Linux | [apps/decode-film](apps/decode-film/) |
+| 04 | Biblioteca de fotos e RAW | **Decode Light** | Biblioteca fotográfica e revelação RAW na sua máquina. | Em desenvolvimento | Instaladores prontos | Windows · Linux | [apps/decode-light](apps/decode-light/) |
+| 05 | Banco de trabalho PDF | **Decode PDF** | Leia, organize, combine, divida e proteja PDFs. | Alpha inicial | Instaladores prontos | Windows · Linux | [apps/decode-pdf](apps/decode-pdf/) |
+| 06 | Motion graphics e VFX | **Decode Effect** | Motion graphics e efeitos visuais open source, em Rust. | Em desenvolvimento | Instaladores prontos | Windows · Linux | [apps/decode-effect](apps/decode-effect/) |
+| 07 | Diagramação e publicação | **Decode Design** | Diagramação e publicação open source, em Rust. | Em desenvolvimento | Instaladores prontos | Windows · Linux | [apps/decode-design](apps/decode-design/) |
+| 08 | Design de interfaces | **Decode Fig** | Design de interfaces e prototipagem open source, em Rust. | Alpha inicial | Instaladores prontos | Windows · Linux | [apps/decode-fig](apps/decode-fig/) |
+| 09 | Estação de áudio digital | **Decode Sound** | Gravação, edição e mixagem de áudio em Rust. | Em desenvolvimento | Instaladores prontos | Windows · Linux | [apps/decode-sound](apps/decode-sound/) |
+| 10 | Processador de texto | **Decode Word** | Processamento de texto rápido e open source, em Rust. | Em desenvolvimento | Instaladores prontos | Windows · Linux | [apps/decode-word](apps/decode-word/) |
+| 11 | Apresentações | **Decode Deck** | Apresentações e slides dinâmicos, em Rust. | Em desenvolvimento | Instaladores prontos | Windows · Linux | [apps/decode-deck](apps/decode-deck/) |
+| 12 | CAD e desenho técnico | **Decode CAD** | CAD 2D/3D open source para desenho técnico, em Rust. | Em desenvolvimento | Instaladores prontos | Windows · Linux | [decodecad](https://github.com/Kaiqueaurelio/decodecad) |
+| 13 | Planilhas e dados | **Decode Grid** | Planilhas e análise de dados open source, em Rust. | Em desenvolvimento | Instaladores prontos | Windows · Linux | [apps/decode-grid](apps/decode-grid/) |
+| 14 | Estúdio de IA generativa | **DecodeCraft** | Estúdio de IA generativa para imagens, splats 3D e áudio em Rust. | Alpha inicial | Código-fonte | macOS · Windows · Linux | [apps/decode-craft](apps/decode-craft/) |
+| 15 | Plataforma multimodal de IA | **DecodeCraftX** | Plataforma multimodal de criação e IA generativa com Tauri e React. | Em desenvolvimento | Código-fonte | macOS · Windows · Linux · Web | [apps/decode-craftx](apps/decode-craftx/) |
+| 16 | Vídeo e IA | **DecodeClip** | Geração e edição inteligente de clipes e cortes virais com IA. | Disponível | Código-fonte | Linux · Windows · macOS · Docker | [apps/decode-clip](apps/decode-clip/) |
+| 17 | Launchers e utilitários | **Decode Launcher** | Instala todos os apps da suíte e mantém tudo atualizado. | Alpha inicial | Instaladores prontos | Windows · Linux · macOS | [launcher](launcher/) |
 
----
+Os 13 primeiros aplicativos são compilados para **Windows x64** (`.zip` portátil) e **Linux x86_64** (`.tar.gz` e `.AppImage`) e publicados nas [releases deste hub](https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/latest) — abra a release e escolha o arquivo do aplicativo e do sistema desejados. DecodeCraft, DecodeCraftX e DecodeClip são, por enquanto, somente código-fonte.
 
-## ⬇️ Baixar aplicativos Decode
+O **Decode CAD** tem o código canônico em [Kaiqueaurelio/decodecad](https://github.com/Kaiqueaurelio/decodecad); o pipeline deste hub compila a partir de lá. A pasta `apps/decode-cad` é uma cópia histórica e não é a fonte de compilação.
 
-Os botões abaixo baixam os pacotes Linux **x86_64**. Para Windows **x64**, [abra os downloads da última release](https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/latest) e escolha o arquivo `<app>-<versão>-windows-x64-portable.zip` do aplicativo desejado. A release publica os 13 aplicativos para ambos os sistemas.
+## Princípios
 
-<p align="center">
-  <a href="https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/latest/download/decode-cad-release-package.tar.gz"><img src="https://img.shields.io/badge/Decode%20CAD-Baixar%20Linux-14b8a6?style=for-the-badge&logo=linux&logoColor=white" alt="Baixar Decode CAD para Linux"></a>
-  <a href="https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/latest/download/decode-deck-release-package.tar.gz"><img src="https://img.shields.io/badge/Decode%20Deck-Baixar%20Linux-f43f5e?style=for-the-badge&logo=linux&logoColor=white" alt="Baixar Decode Deck para Linux"></a>
-  <a href="https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/latest/download/decode-design-release-package.tar.gz"><img src="https://img.shields.io/badge/Decode%20Design-Baixar%20Linux-8b5cf6?style=for-the-badge&logo=linux&logoColor=white" alt="Baixar Decode Design para Linux"></a>
-  <a href="https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/latest/download/decode-effect-release-package.tar.gz"><img src="https://img.shields.io/badge/Decode%20Effects-Baixar%20Linux-ec4899?style=for-the-badge&logo=linux&logoColor=white" alt="Baixar Decode Effects para Linux"></a>
-  <a href="https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/latest/download/decode-fig-release-package.tar.gz"><img src="https://img.shields.io/badge/Decode%20Fig-Baixar%20Linux-00b887?style=for-the-badge&logo=linux&logoColor=white" alt="Baixar Decode Fig para Linux"></a>
-  <a href="https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/latest/download/decode-film-release-package.tar.gz"><img src="https://img.shields.io/badge/Decode%20Film-Baixar%20Linux-a855f7?style=for-the-badge&logo=linux&logoColor=white" alt="Baixar Decode Film para Linux"></a>
-  <a href="https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/latest/download/decode-grid-release-package.tar.gz"><img src="https://img.shields.io/badge/Decode%20Grid-Baixar%20Linux-22c55e?style=for-the-badge&logo=linux&logoColor=white" alt="Baixar Decode Grid para Linux"></a>
-  <a href="https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/latest/download/decode-light-release-package.tar.gz"><img src="https://img.shields.io/badge/Decode%20Light-Baixar%20Linux-f59e0b?style=for-the-badge&logo=linux&logoColor=white" alt="Baixar Decode Light para Linux"></a>
-  <a href="https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/latest/download/decode-pdf-release-package.tar.gz"><img src="https://img.shields.io/badge/Decode%20PDF-Baixar%20Linux-06b6d4?style=for-the-badge&logo=linux&logoColor=white" alt="Baixar Decode PDF para Linux"></a>
-  <a href="https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/latest/download/decode-photo-release-package.tar.gz"><img src="https://img.shields.io/badge/Decode%20Foto-Baixar%20Linux-3b82f6?style=for-the-badge&logo=linux&logoColor=white" alt="Baixar Decode Foto para Linux"></a>
-  <a href="https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/latest/download/decode-sound-release-package.tar.gz"><img src="https://img.shields.io/badge/Decode%20Sound-Baixar%20Linux-38bdf8?style=for-the-badge&logo=linux&logoColor=white" alt="Baixar Decode Sound para Linux"></a>
-  <a href="https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/latest/download/decode-vector-release-package.tar.gz"><img src="https://img.shields.io/badge/Decode%20Vetor-Baixar%20Linux-f97316?style=for-the-badge&logo=linux&logoColor=white" alt="Baixar Decode Vetor para Linux"></a>
-  <a href="https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/latest/download/decode-word-release-package.tar.gz"><img src="https://img.shields.io/badge/Decode%20Word-Baixar%20Linux-2563eb?style=for-the-badge&logo=linux&logoColor=white" alt="Baixar Decode Word para Linux"></a>
-</p>
+1. **Código aberto** — o código está no GitHub sob licenças permissivas, com atribuições preservadas. Leia, faça fork, construa em cima.
+2. **Nativo, sem invólucro** — Rust compilado para aplicativos reais de Windows e Linux, com aceleração por GPU. Sem Electron, sem web views pesadas.
+3. **Familiar desde o primeiro dia** — layouts, ferramentas e atalhos que profissionais já conhecem.
+4. **Seus arquivos, sua máquina** — tudo roda localmente, sem nuvem obrigatória.
+5. **Pronto para agentes** — CLI, canal de eventos JSON e servidores MCP para automação e agentes de IA.
+6. **Também no navegador** — parte da suíte compila para WebAssembly e roda em uma aba do navegador.
 
-> **Nota:** esses botões baixam os pacotes Linux .tar.gz da última release. Para outros sistemas operacionais ou para conferir todos os arquivos disponíveis, [abra a página de Releases](https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/latest). A disponibilidade de cada pacote depende dos arquivos publicados nessa release.
+## Também da Decode
 
----
+**DecodeCraft**, **DecodeCraftX** e **DecodeClip** são a frente generativa da suíte: imagens, 3D, vídeo e clipes com IA, no mesmo monorepo e sob as mesmas regras de código aberto.
 
-## O que você encontra
+## Catálogo web
 
-- **Aplicativos próprios listados:** DecodeCraft, DecodeCraftX e DecodeClip. O Decode Launcher é listado separadamente como utilitário. O catálogo não inclui aplicativos upstream ou de terceiros.
-- **Decode Launcher:** utilitário nativo em Rust, com links para o código-fonte e suas releases.
-- Busca por nome, finalidade, recursos e palavras-chave.
-- Filtros por categoria e sistema operacional, ordenação e cartões com links para download, site, código-fonte e licença.
-- Interface web responsiva com modos de grade e tabela, busca sincronizada, filtros por estágio, categoria e plataforma, ícones e links oficiais.
-- Código-fonte Rust do launcher em `launcher/`, com crates para catálogo/release, backend nativo, UI egui, shell desktop, WebAssembly e scripts de empacotamento.
-- Matriz de paridade funcional que documenta os recursos do Decode Launcher e seu estado de implementação.
-- **Integração upstream documentada:** [mapa de funcionalidades e plano de portabilidade](launcher-upstream/UPSTREAM-REFERENCE.md), com limites de marca/licença e pontos a validar.
-- Dados estruturados em JSON, validador, testes automatizados e fluxo de validação no GitHub Actions.
+O catálogo em [decode-open-source-hub.vercel.app](https://decode-open-source-hub.vercel.app) apresenta a linha completa com busca, filtros por estágio e plataforma, ordenação e modos de grade e tabela. Os dados vivem em [`data/software.json`](data/software.json).
 
-## 📥 Downloads e Acesso aos Aplicativos da Suíte
-
-O catálogo lista apenas os aplicativos próprios mantidos neste repositório (DecodeCraft, DecodeCraftX e DecodeClip) e o Decode Launcher. Projetos de terceiros ou upstream não devem aparecer como aplicativos próprios.
-
-### Links Diretos de Download:
-- 🚀 **[Releases e Binários Compilados (GitHub Releases)](https://github.com/Kaiqueaurelio/decode-open-source-hub/releases)**
-- 📦 **[Baixar Código-Fonte Completo de Todos os Apps (.ZIP)](https://github.com/Kaiqueaurelio/decode-open-source-hub/archive/refs/heads/main.zip)**
-- 🌐 **[Catálogo Web Interativo (Vercel)](https://decode-open-source-hub-catalog.vercel.app)**
-
-### Aplicativos próprios listados
-
-| Aplicativo | Código-fonte |
-| :--- | :--- |
-| **DecodeCraft** | [apps/decode-craft](apps/decode-craft/) |
-| **DecodeCraftX** | [apps/decode-craftx](apps/decode-craftx/) |
-| **DecodeClip** | [apps/decode-clip](apps/decode-clip/) |
-| **Decode Launcher** | [launcher](launcher/) |
-
-O catálogo não deve listar aplicativos upstream/de terceiros como produtos próprios. Consulte as releases para confirmar quais binários estão publicados antes de divulgar um download.
-
-## Fontes e referências
-
-- [Catálogo oficial Decode Open Source Hub](https://decode-open-source-hub-catalog.vercel.app/)
-- [Suíte de Aplicativos (Monorepo)](https://github.com/Kaiqueaurelio/decode-open-source-hub/tree/main/apps)
-- [Código-fonte do Decode Launcher](https://github.com/Kaiqueaurelio/decode-open-source-hub/tree/main/launcher)
-- [Releases e Downloads do Decode Launcher](https://github.com/Kaiqueaurelio/decode-open-source-hub/releases)
-## Princípios de Engenharia da Suíte Decode
-
-A suíte segue 6 princípios fundamentais:
-
-1. **Código Aberto:** Licenças permissivas (MIT ou Apache-2.0) com repositório transparente e monorepo auditável.
-2. **Nativo em Rust, Sem Electron:** Compilação direta para código de máquina em macOS, Windows e Linux com aceleração por GPU via WGPU. Sem Chromium e sem WebViews pesadas.
-3. **Familiar desde o 1º Dia:** Workflows, atalhos de teclado e painéis alinhados às ferramentas líderes de mercado.
-4. **Seus Arquivos, Sua Máquina:** Arquitetura local-first, formatos padronizados, sem cloud compulsória e sem telemetria invasiva.
-5. **Pronto para Agentes & IA:** Automação e controle via CLI, canal de eventos JSON e integração com servidores MCP (Model Context Protocol).
-6. **Também no Navegador:** Compilação cruzada para WebAssembly (WASM), permitindo execução instantânea na web sem instalação.
-
-## Decode Launcher nativo
-
-O **Decode Launcher** é um projeto nativo em Rust que centraliza a descoberta, instalação, abertura e atualização dos aplicativos da Decode App Suite. O projeto oferece suporte para Linux (incluindo AppImage, DEB, RPM e Flatpak), Windows, macOS, FreeBSD e WebAssembly, além de verificação de downloads por SHA-256.
-
-**Status do projeto:** early alpha. A disponibilidade de pacotes varia por versão, sistema e arquitetura. Veja sempre a página de [releases](https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/latest) antes de baixar.
-
-O código-fonte completo do launcher está integrado em `launcher/`, com identidade visual Decode, suíte de testes passando e integração contínua (CI) automatizada via GitHub Actions. A matriz de paridade em [docs/decode-launcher-parity.md](docs/decode-launcher-parity.md) lista as verificações e recursos de cada plataforma.
-
-## Executar localmente
+### Executar localmente
 
 Requer Python 3 apenas para servir os arquivos; não exige Node.js, npm ou compilação.
 
@@ -158,27 +79,20 @@ cd decode-open-source-hub
 python3 -m http.server 8080
 ```
 
-Abra [http://localhost:8080](http://localhost:8080). Use um servidor HTTP porque a interface carrega `data/software.json`; abrir `index.html` diretamente pode ser bloqueado pelo navegador.
+Abra http://localhost:8080. Use um servidor HTTP porque a interface carrega `data/software.json`; abrir `index.html` diretamente pode ser bloqueado pelo navegador.
 
 ## Estrutura do projeto
 
-- `index.html`: página principal e metadados.
-- `styles.css`: identidade visual e layout responsivo.
-- `app.js`: busca, filtros, ordenação e cartões.
-- `data/software.json`: registros do catálogo.
-- `data/schema.json`: esquema dos registros.
-- `scripts/validate_catalog.py`: validação de escopo e estrutura.
-- `tests/test_catalog.py`: testes automatizados.
-- `docs/catalog-guidelines.md`: regras de manutenção do catálogo.
-- `docs/verification.md`: processo e limites de verificação.
-- `docs/decode-launcher-parity.md`: matriz de paridade funcional e checklist de portabilidade do Decode Launcher.
-- `launcher/Cargo.toml`: workspace Rust do launcher.
-- `launcher/apps/`: shell desktop e aplicação web.
-- `launcher/crates/core/`: catálogo, releases e parsing.
-- `launcher/crates/native/`: detecção, downloads e instalação nativa.
-- `launcher/crates/ui-egui/`: interface compartilhada e traduções.
-- `launcher/packaging/`: scripts de empacotamento por plataforma.
-- `launcher/LICENSE-MIT`, `launcher/LICENSE-APACHE`, `launcher/NOTICE`, `launcher/ATTRIBUTION.md`: licenças e atribuições de dependências.
+- `index.html`, `styles.css`, `app.js` — catálogo web (hero, linha de apps, princípios e CTA).
+- `data/software.json` e `data/schema.json` — registros e esquema do catálogo.
+- `apps/decode-*` — código-fonte dos 16 aplicativos da suíte (um workspace por app).
+- `launcher/` — código-fonte Rust do Decode Launcher (crates de catálogo/release, backend nativo, UI egui, shell desktop, WebAssembly e empacotamento).
+- `assets/app-icons/` e `assets/apps/` — ícones e telas dos aplicativos usados no catálogo.
+- `scripts/validate_catalog.py` — validação do catálogo; `scripts/update_static_cards.py` — regenera os cards estáticos do `index.html`.
+- `tests/` — testes automatizados do catálogo e da página.
+- `docs/catalog-guidelines.md` — regras de manutenção do catálogo e de atribuição.
+- `docs/decode-launcher-parity.md` — matriz de paridade funcional do Decode Launcher.
+- `.github/workflows/build-apps.yml` — compila e publica os 13 aplicativos com instalador.
 
 ## Validar e testar
 
@@ -187,11 +101,9 @@ python3 scripts/validate_catalog.py
 python3 -m unittest discover -s tests -v
 ```
 
-Esses testes verificam estrutura e regras codificadas, garantindo consistência e integridade das informações.
-
 ## Compilar e testar o launcher Rust
 
-Requer Rust estável, Cargo e dependências nativas da plataforma. No Linux, instale os pacotes de cabeçalho do sistema gráfico antes de compilar.
+Requer Rust estável, Cargo e dependências nativas da plataforma.
 
 ```bash
 cd launcher
@@ -199,20 +111,20 @@ cargo fmt --all -- --check
 cargo test --workspace --locked
 ```
 
-Os testes do workspace validam os componentes do launcher em Linux, Windows, macOS, FreeBSD e WebAssembly.
+Para compilar um aplicativo da suíte, entre no diretório dele, por exemplo `cd apps/decode-photo && cargo run --release`.
 
 ## Licenças e atribuição
 
 - Código do Decode Open Source Hub: MIT, veja [LICENSE](LICENSE).
 - Textos e dados editoriais originais: CC BY 4.0, veja [LICENSE-DATA.md](LICENSE-DATA.md).
 - Código do Decode Launcher: MIT OR Apache-2.0, veja `launcher/LICENSE-MIT` e `launcher/LICENSE-APACHE`.
-- Aplicativos catalogados: respeite a licença e os avisos em cada repositório correspondente.
+- Cada aplicativo mantém suas licenças e avisos no próprio diretório (`LICENSE-MIT`, `LICENSE-APACHE`, `NOTICE`, `ATTRIBUTION.md`); o DecodeClip é AGPL-3.0.
 - Marcas, nomes e ativos de terceiros mantêm seus termos próprios.
 
 ## Atualização do catálogo
 
-Ao atualizar os aplicativos da suíte Decode, mantenha `data/software.json`, `data/schema.json`, o validador e os testes sincronizados. O launcher é mantido como utilitário integrado de gerenciamento.
+Ao atualizar a suíte, mantenha `data/software.json`, `data/schema.json`, o validador, os testes, os cards estáticos e este README sincronizados — veja [docs/catalog-guidelines.md](docs/catalog-guidelines.md).
 
 ---
 
-**Decode Open Source Hub** — catálogo oficial de código aberto e Decode Launcher da comunidade Decode.
+**Decode Open Source Hub** — dezesseis aplicativos open source e o Decode Launcher, mantidos pela Decode Analytics. Código aberto · Grátis.

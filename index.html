@@ -1,104 +1,78 @@
 <!doctype html>
-<html lang="pt-BR" data-theme="dark">
+<html lang="pt-BR" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0c0d10">
-  <meta name="description" content="Decode App Suite — Catálogo e Launcher oficial de código aberto da Decode Analytics. Edição de imagens, vetores, vídeos, CAD, PDFs, diagramação, 3D e IA, construídos em Rust nativo com aceleração GPU.">
+  <meta name="theme-color" content="#f2f1ee">
+  <meta name="description" content="Decode Apps — dezesseis aplicativos open source de criação e produtividade, mais o Decode Launcher. Edição de imagens, vetores, vídeo, fotografia, PDFs, motion graphics, diagramação, interfaces, áudio, texto, apresentações, CAD, planilhas e IA. Nativos, em Rust e gratuitos.">
   <meta property="og:title" content="Decode Launcher — Open Source App Suite">
-  <meta property="og:description" content="Treze aplicativos nativos em Rust mais IDE com IA para criadores e engenheiros. Código aberto, acelerado por GPU, sem Electron.">
+  <meta property="og:description" content="Dezesseis apps. Uma suíte. Aplicativos nativos open source em Rust, gratuitos, instalados e atualizados pelo Decode Launcher.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://decode-open-source-hub.vercel.app">
-  <title>Decode Open Source Hub — Suíte Criativa &amp; Catálogo</title>
-  
+  <title>Decode Apps — Dezesseis apps. Uma suíte.</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=1793227256">
-  <script src="app.js?v=1793227256" defer></script>
-
-  <style id="icon-framing-fix">
-    .card-main-content {
-      display: flex !important;
-      align-items: center !important;
-      gap: 14px !important;
-      margin-bottom: 14px !important;
-    }
-    .card-icon-box {
-      width: 52px !important;
-      height: 52px !important;
-      min-width: 52px !important;
-      min-height: 52px !important;
-      border-radius: 12px !important;
-      display: flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      border: 1px solid rgba(255, 255, 255, 0.12) !important;
-      flex-shrink: 0 !important;
-      overflow: hidden !important;
-      padding: 6px !important;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35) !important;
-      box-sizing: border-box !important;
-    }
-    .card-icon-box img,
-    .card-icon-box .card-app-icon-img,
-    img.card-app-icon-img {
-      position: static !important;
-      margin: 0 !important;
-      padding: 0 !important;
-      width: 100% !important;
-      height: 100% !important;
-      max-width: 100% !important;
-      max-height: 100% !important;
-      object-fit: contain !important;
-      display: block !important;
-      filter: none !important;
-      transform: none !important;
-    }
-    .software-grid {
-      display: grid !important;
-      gap: 18px !important;
-      grid-template-columns: 1fr !important;
-      padding: 20px 0 !important;
-    }
-    @media (min-width: 680px) {
-      .software-grid {
-        grid-template-columns: repeat(2, 1fr) !important;
-      }
-    }
-    @media (min-width: 1040px) {
-      .software-grid {
-        grid-template-columns: repeat(3, 1fr) !important;
-      }
-    }
-    @media (min-width: 1400px) {
-      .software-grid {
-        grid-template-columns: repeat(4, 1fr) !important;
-      }
-    }
-  </style>
-
+  <link rel="stylesheet" href="styles.css?v=20261214">
+  <script src="app.js?v=20261214" defer></script>
 </head>
 <body class="launcher-body">
   <a class="skip-link" href="#software-grid">Pular para os aplicativos</a>
 
-  <!-- Window Header Titlebar (Decode Launcher) -->
   <header class="launcher-window-header" id="site-nav">
     <div class="launcher-header-left">
       <span class="launcher-brand-title">DECODE</span>
       <span class="launcher-header-divider" aria-hidden="true"></span>
       <span class="launcher-suite-tag">DECODE APP SUITE</span>
     </div>
-
+    <nav class="launcher-header-nav" aria-label="Seções">
+      <a href="#apps" class="active">Apps</a>
+      <a href="#lineup">A linha</a>
+      <a href="#principios">Princípios</a>
+      <a href="#studio">Estúdio de IA</a>
+    </nav>
     <div class="launcher-header-right">
-      <button class="window-tool-btn" id="open-settings-modal" type="button" title="Sobre e Configurações" aria-label="Sobre e Configurações">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+      <button class="window-tool-btn" id="open-settings-modal" type="button" title="Sobre" aria-label="Sobre">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
       </button>
-      <div class="window-controls" aria-hidden="true">
-        <span class="win-btn win-min" title="Minimizar">─</span>
-        <span class="win-btn win-max" title="Maximizar">▢</span>
-        <span class="win-btn win-close" title="Fechar">✕</span>
-      </div>
+      <a class="header-cta" href="https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/latest/download/decode-launcher.exe" target="_blank" rel="noopener noreferrer">Baixar Launcher</a>
     </div>
   </header>
+
+  <div class="page-column">
+  <!-- 01 · Decode Apps -->
+  <section class="apps-hero" id="apps">
+    <p class="section-eyebrow"><span>01 / Decode Apps</span><span class="eyebrow-meta">Open source · Grátis</span></p>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <h1>Dezesseis apps.<br>Uma <em>suíte</em>.</h1>
+        <p class="apps-hero-lead">Edição de imagens, ilustração vetorial, vídeo, fotografia e RAW, PDFs, motion graphics, diagramação, design de interfaces, áudio, processamento de texto, apresentações, CAD, planilhas e criação com IA. Aplicativos nativos e open source da Decode Analytics, construídos em Rust e gratuitos — edições mantidas neste monorepo a partir de código aberto, com licenças e atribuições preservadas em cada app.</p>
+        <div class="hero-callout-actions">
+          <a href="https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/latest/download/decode-launcher.exe" class="btn-launcher-download primary" target="_blank" rel="noopener noreferrer"><span>↓ Decode Launcher — Windows</span></a>
+          <a href="https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/latest/download/decode-launcher-linux-x86_64.AppImage" class="btn-launcher-download secondary" target="_blank" rel="noopener noreferrer"><span>Linux (AppImage)</span></a>
+          <a href="https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/latest/download/decode-launcher-macos.tar.gz" class="btn-launcher-download secondary" target="_blank" rel="noopener noreferrer"><span>macOS (.tar.gz)</span></a>
+        </div>
+        <p class="launcher-recommended"><strong>Recomendado:</strong> o Decode Launcher instala os aplicativos abaixo e mantém todos atualizados. Cada app também tem seus próprios pacotes na <a href="https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/latest" target="_blank" rel="noopener noreferrer">página de releases</a>.</p>
+      </div>
+      <nav class="icon-mosaic" aria-label="Índice de aplicativos">
+        <a class="mosaic-item" href="#card-decode-photo"><img src="assets/app-icons/decode-photo.png" alt="" loading="lazy"><span>Photo</span></a>
+        <a class="mosaic-item" href="#card-decode-vector"><img src="assets/app-icons/decode-vector.png" alt="" loading="lazy"><span>Vector</span></a>
+        <a class="mosaic-item" href="#card-decode-film"><img src="assets/app-icons/decode-film.png" alt="" loading="lazy"><span>Film</span></a>
+        <a class="mosaic-item" href="#card-decode-light"><img src="assets/app-icons/decode-light.png" alt="" loading="lazy"><span>Light</span></a>
+        <a class="mosaic-item" href="#card-decode-pdf"><img src="assets/app-icons/decode-pdf.png" alt="" loading="lazy"><span>PDF</span></a>
+        <a class="mosaic-item" href="#card-decode-effect"><img src="assets/app-icons/decode-effect.png" alt="" loading="lazy"><span>Effect</span></a>
+        <a class="mosaic-item" href="#card-decode-design"><img src="assets/app-icons/decode-design.png" alt="" loading="lazy"><span>Design</span></a>
+        <a class="mosaic-item" href="#card-decode-fig"><img src="assets/app-icons/decode-fig.png" alt="" loading="lazy"><span>Fig</span></a>
+        <a class="mosaic-item" href="#card-decode-sound"><img src="assets/app-icons/decode-sound.png" alt="" loading="lazy"><span>Sound</span></a>
+        <a class="mosaic-item" href="#card-decode-word"><img src="assets/app-icons/decode-word.png" alt="" loading="lazy"><span>Word</span></a>
+        <a class="mosaic-item" href="#card-decode-deck"><img src="assets/app-icons/decode-deck.png" alt="" loading="lazy"><span>Deck</span></a>
+        <a class="mosaic-item" href="#card-decode-cad"><img src="assets/app-icons/decode-cad.png" alt="" loading="lazy"><span>CAD</span></a>
+        <a class="mosaic-item" href="#card-decode-grid"><img src="assets/app-icons/decode-grid.png" alt="" loading="lazy"><span>Grid</span></a>
+        <a class="mosaic-item" href="#card-decode-craft"><img src="assets/app-icons/decode-craft.png" alt="" loading="lazy"><span>Craft</span></a>
+        <a class="mosaic-item" href="#card-decode-craftx"><img src="assets/app-icons/decode-craftx.png" alt="" loading="lazy"><span>CraftX</span></a>
+        <a class="mosaic-item" href="#card-decode-clip"><img src="assets/app-icons/decode-clip.png" alt="" loading="lazy"><span>Clip</span></a>
+        <a class="mosaic-item" href="#card-decode-launcher"><img src="assets/app-icons/decode-launcher.png" alt="" loading="lazy"><span>Launcher</span></a>
+      </nav>
+    </div>
+  </section>
 
   <!-- Controls Toolbar -->
   <div class="launcher-control-bar">
@@ -110,24 +84,22 @@
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path></svg>
       </button>
     </div>
-
     <div class="control-right">
       <div class="sort-group">
         <label class="control-label" for="sort-filter">ORDENAR</label>
         <select id="sort-filter" class="control-select">
+          <option value="lineup" selected>Ordem da linha</option>
           <option value="name">Nome (A–Z)</option>
           <option value="name-desc">Nome (Z–A)</option>
           <option value="featured">Destaques</option>
           <option value="category">Categoria</option>
         </select>
       </div>
-
       <div class="search-box">
         <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
         <input id="search-input" class="search-input" type="search" placeholder="Buscar aplicativos" autocomplete="off">
         <kbd class="search-kbd" id="search-kbd">Ctrl K</kbd>
       </div>
-
       <div class="view-toggle" role="group" aria-label="Modo de visualização">
         <button id="view-grid" class="view-button active" type="button" aria-pressed="true" title="Visualização em Grade">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
@@ -139,12 +111,10 @@
     </div>
   </div>
 
-  <!-- Status Tabs Filter Bar -->
   <div class="status-tabs-bar">
     <div id="status-tabs" class="status-tabs" role="group" aria-label="Filtrar por estágio"></div>
   </div>
 
-  <!-- Auxiliary Hidden Controls for DOM / Test compatibility -->
   <div style="display:none;" aria-hidden="true">
     <input id="filter-search-input" type="search">
     <select id="platform-filter"><option value="">Todas</option></select>
@@ -156,183 +126,309 @@
     <form id="search-form"></form>
   </div>
 
-  <!-- Hero Callout: Decode Launcher (Desktop) -->
-  <section class="launcher-hero-callout" id="downloads">
-    <div class="hero-callout-inner">
-      <div class="hero-callout-content">
-        <div class="hero-badge">🚀 ATUALIZAÇÃO AUTOMÁTICA CONTÍNUA</div>
-        <h2>Decode Launcher Desktop <span>v0.8.2</span></h2>
-        <p>Instale qualquer aplicativo da suíte Decode com 1 clique. O Launcher sincroniza diretamente com nosso repositório no GitHub e atualiza todos os programas automaticamente sempre que um novo commit ou release for lançado.</p>
-      </div>
-      <div class="hero-callout-actions">
-        <a href="https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/download/v0.9.0/decode-launcher.exe" class="btn-launcher-download primary" target="_blank" rel="noopener noreferrer" aria-label="Baixar instalador oficial para Windows">
-          <span>↓ Baixar Windows (.exe)</span>
-        </a>
-        <a href="https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/download/v0.9.0/decode-launcher-linux-x86_64.tar.gz" class="btn-launcher-download secondary" target="_blank" rel="noopener noreferrer">
-          <span>🐧 Linux (.tar.gz)</span>
-        </a>
-        <a href="https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/download/v0.9.0/decode-launcher-macos.tar.gz" class="btn-launcher-download secondary" target="_blank" rel="noopener noreferrer">
-          <span>🍎 macOS (.tar.gz)</span>
-        </a>
-        <a href="docs/GUIA_DE_DOWNLOAD_E_INSTALACAO.md" class="btn-launcher-download secondary" target="_blank">
-          <span>📖 Guia de Instalação</span>
-        </a>
-        <a href="https://github.com/Kaiqueaurelio/decode-open-source-hub" class="btn-launcher-download github" target="_blank" rel="noopener noreferrer">
-          <span>GitHub ↗</span>
-        </a>
-      </div>
+  <!-- 02 · A linha -->
+  <main class="launcher-main-container" id="lineup">
+    <p class="section-eyebrow"><span>02 / A linha</span><span class="eyebrow-meta">16 apps + Launcher</span></p>
+    <p id="error-state" class="catalog-status" role="status" hidden></p>
+    <div class="software-grid" id="software-grid" aria-live="polite">
+      <!-- static-cards:start -->
+      <article class="software-card app-decode-photo" id="card-decode-photo" data-slug="decode-photo">
+        <div class="card-eyebrow"><span class="card-number" style="background:#3b82f6;">01</span><span class="card-category">Editor de imagens</span><a class="card-github-link" href="https://github.com/Kaiqueaurelio/decode-open-source-hub/tree/main/apps/decode-photo" target="_blank" rel="noopener noreferrer">GITHUB ↗</a></div>
+        <button type="button" class="card-media" data-open-modal="decode-photo" aria-label="Explorar Decode Photo"><img class="card-hero-img" src="assets/apps/photocraft/hero.webp" alt="Tela do Decode Photo" loading="lazy"></button>
+        <div class="card-main-content">
+          <div class="card-icon-box" style="background:#0f2042; border-color:#3b82f633;"><img class="card-app-icon-img" src="assets/app-icons/decode-photo.png" alt="" loading="lazy"></div>
+          <div class="card-title-group">
+            <h3 class="card-title"><span class="brand-prefix">Decode</span><span class="craft-suffix" style="color:#3b82f6;">Photo</span></h3>
+            <p class="card-tagline">O editor de imagens open source que você já sabe usar.</p>
+          </div>
+        </div>
+        <p class="card-meta-line"><span class="card-stage">Alpha inicial</span><span class="card-availability">Instaladores prontos</span><span class="card-platform">Windows</span><span class="card-platform">Linux</span></p>
+        <div class="card-action-bar"><button type="button" class="card-btn-explore" data-open-modal="decode-photo">Explorar Decode Photo →</button></div>
+      </article>
+      <article class="software-card app-decode-vector" id="card-decode-vector" data-slug="decode-vector">
+        <div class="card-eyebrow"><span class="card-number" style="background:#ff6b4a;">02</span><span class="card-category">Ilustração vetorial</span><a class="card-github-link" href="https://github.com/Kaiqueaurelio/decode-open-source-hub/tree/main/apps/decode-vector" target="_blank" rel="noopener noreferrer">GITHUB ↗</a></div>
+        <button type="button" class="card-media" data-open-modal="decode-vector" aria-label="Explorar Decode Vector"><img class="card-hero-img" src="assets/apps/vectorcraft/hero.webp" alt="Tela do Decode Vector" loading="lazy"></button>
+        <div class="card-main-content">
+          <div class="card-icon-box" style="background:#3d1e15; border-color:#ff6b4a33;"><img class="card-app-icon-img" src="assets/app-icons/decode-vector.png" alt="" loading="lazy"></div>
+          <div class="card-title-group">
+            <h3 class="card-title"><span class="brand-prefix">Decode</span><span class="craft-suffix" style="color:#ff6b4a;">Vector</span></h3>
+            <p class="card-tagline">Ilustração vetorial rápida e open source, em Rust puro.</p>
+          </div>
+        </div>
+        <p class="card-meta-line"><span class="card-stage">Em desenvolvimento</span><span class="card-availability">Instaladores prontos</span><span class="card-platform">Windows</span><span class="card-platform">Linux</span></p>
+        <div class="card-action-bar"><button type="button" class="card-btn-explore" data-open-modal="decode-vector">Explorar Decode Vector →</button></div>
+      </article>
+      <article class="software-card app-decode-film" id="card-decode-film" data-slug="decode-film">
+        <div class="card-eyebrow"><span class="card-number" style="background:#a855f7;">03</span><span class="card-category">Editor de vídeo</span><a class="card-github-link" href="https://github.com/Kaiqueaurelio/decode-open-source-hub/tree/main/apps/decode-film" target="_blank" rel="noopener noreferrer">GITHUB ↗</a></div>
+        <button type="button" class="card-media" data-open-modal="decode-film" aria-label="Explorar Decode Film"><img class="card-hero-img" src="assets/apps/filmcraft/hero.webp" alt="Tela do Decode Film" loading="lazy"></button>
+        <div class="card-main-content">
+          <div class="card-icon-box" style="background:#2d1645; border-color:#a855f733;"><img class="card-app-icon-img" src="assets/app-icons/decode-film.png" alt="" loading="lazy"></div>
+          <div class="card-title-group">
+            <h3 class="card-title"><span class="brand-prefix">Decode</span><span class="craft-suffix" style="color:#a855f7;">Film</span></h3>
+            <p class="card-tagline">Edição de vídeo profissional e open source, em Rust.</p>
+          </div>
+        </div>
+        <p class="card-meta-line"><span class="card-stage">Em desenvolvimento</span><span class="card-availability">Instaladores prontos</span><span class="card-platform">Windows</span><span class="card-platform">Linux</span></p>
+        <div class="card-action-bar"><button type="button" class="card-btn-explore" data-open-modal="decode-film">Explorar Decode Film →</button></div>
+      </article>
+      <article class="software-card app-decode-light" id="card-decode-light" data-slug="decode-light">
+        <div class="card-eyebrow"><span class="card-number" style="background:#f59e0b;">04</span><span class="card-category">Biblioteca de fotos e RAW</span><a class="card-github-link" href="https://github.com/Kaiqueaurelio/decode-open-source-hub/tree/main/apps/decode-light" target="_blank" rel="noopener noreferrer">GITHUB ↗</a></div>
+        <button type="button" class="card-media" data-open-modal="decode-light" aria-label="Explorar Decode Light"><img class="card-hero-img" src="assets/apps/lightcraft/hero.webp" alt="Tela do Decode Light" loading="lazy"></button>
+        <div class="card-main-content">
+          <div class="card-icon-box" style="background:#382305; border-color:#f59e0b33;"><img class="card-app-icon-img" src="assets/app-icons/decode-light.png" alt="" loading="lazy"></div>
+          <div class="card-title-group">
+            <h3 class="card-title"><span class="brand-prefix">Decode</span><span class="craft-suffix" style="color:#f59e0b;">Light</span></h3>
+            <p class="card-tagline">Biblioteca fotográfica e revelação RAW na sua máquina.</p>
+          </div>
+        </div>
+        <p class="card-meta-line"><span class="card-stage">Em desenvolvimento</span><span class="card-availability">Instaladores prontos</span><span class="card-platform">Windows</span><span class="card-platform">Linux</span></p>
+        <div class="card-action-bar"><button type="button" class="card-btn-explore" data-open-modal="decode-light">Explorar Decode Light →</button></div>
+      </article>
+      <article class="software-card app-decode-pdf" id="card-decode-pdf" data-slug="decode-pdf">
+        <div class="card-eyebrow"><span class="card-number" style="background:#00d2ff;">05</span><span class="card-category">Banco de trabalho PDF</span><a class="card-github-link" href="https://github.com/Kaiqueaurelio/decode-open-source-hub/tree/main/apps/decode-pdf" target="_blank" rel="noopener noreferrer">GITHUB ↗</a></div>
+        <button type="button" class="card-media" data-open-modal="decode-pdf" aria-label="Explorar Decode PDF"><img class="card-hero-img" src="assets/apps/pdfcraft/hero.webp" alt="Tela do Decode PDF" loading="lazy"></button>
+        <div class="card-main-content">
+          <div class="card-icon-box" style="background:#062b36; border-color:#00d2ff33;"><img class="card-app-icon-img" src="assets/app-icons/decode-pdf.png" alt="" loading="lazy"></div>
+          <div class="card-title-group">
+            <h3 class="card-title"><span class="brand-prefix">Decode</span><span class="craft-suffix" style="color:#00d2ff;">PDF</span></h3>
+            <p class="card-tagline">Leia, organize, combine, divida e proteja PDFs.</p>
+          </div>
+        </div>
+        <p class="card-meta-line"><span class="card-stage">Alpha inicial</span><span class="card-availability">Instaladores prontos</span><span class="card-platform">Windows</span><span class="card-platform">Linux</span></p>
+        <div class="card-action-bar"><button type="button" class="card-btn-explore" data-open-modal="decode-pdf">Explorar Decode PDF →</button></div>
+      </article>
+      <article class="software-card app-decode-effect" id="card-decode-effect" data-slug="decode-effect">
+        <div class="card-eyebrow"><span class="card-number" style="background:#ff3b88;">06</span><span class="card-category">Motion graphics e VFX</span><a class="card-github-link" href="https://github.com/Kaiqueaurelio/decode-open-source-hub/tree/main/apps/decode-effect" target="_blank" rel="noopener noreferrer">GITHUB ↗</a></div>
+        <button type="button" class="card-media" data-open-modal="decode-effect" aria-label="Explorar Decode Effect"><img class="card-hero-img" src="assets/apps/effectcraft/hero.webp" alt="Tela do Decode Effect" loading="lazy"></button>
+        <div class="card-main-content">
+          <div class="card-icon-box" style="background:#3b0c1e; border-color:#ff3b8833;"><img class="card-app-icon-img" src="assets/app-icons/decode-effect.png" alt="" loading="lazy"></div>
+          <div class="card-title-group">
+            <h3 class="card-title"><span class="brand-prefix">Decode</span><span class="craft-suffix" style="color:#ff3b88;">Effect</span></h3>
+            <p class="card-tagline">Motion graphics e efeitos visuais open source, em Rust.</p>
+          </div>
+        </div>
+        <p class="card-meta-line"><span class="card-stage">Em desenvolvimento</span><span class="card-availability">Instaladores prontos</span><span class="card-platform">Windows</span><span class="card-platform">Linux</span></p>
+        <div class="card-action-bar"><button type="button" class="card-btn-explore" data-open-modal="decode-effect">Explorar Decode Effect →</button></div>
+      </article>
+      <article class="software-card app-decode-design" id="card-decode-design" data-slug="decode-design">
+        <div class="card-eyebrow"><span class="card-number" style="background:#8b5cf6;">07</span><span class="card-category">Diagramação e publicação</span><a class="card-github-link" href="https://github.com/Kaiqueaurelio/decode-open-source-hub/tree/main/apps/decode-design" target="_blank" rel="noopener noreferrer">GITHUB ↗</a></div>
+        <button type="button" class="card-media" data-open-modal="decode-design" aria-label="Explorar Decode Design"><img class="card-hero-img" src="assets/apps/designcraft/hero.webp" alt="Tela do Decode Design" loading="lazy"></button>
+        <div class="card-main-content">
+          <div class="card-icon-box" style="background:#231545; border-color:#8b5cf633;"><img class="card-app-icon-img" src="assets/app-icons/decode-design.png" alt="" loading="lazy"></div>
+          <div class="card-title-group">
+            <h3 class="card-title"><span class="brand-prefix">Decode</span><span class="craft-suffix" style="color:#8b5cf6;">Design</span></h3>
+            <p class="card-tagline">Diagramação e publicação open source, em Rust.</p>
+          </div>
+        </div>
+        <p class="card-meta-line"><span class="card-stage">Em desenvolvimento</span><span class="card-availability">Instaladores prontos</span><span class="card-platform">Windows</span><span class="card-platform">Linux</span></p>
+        <div class="card-action-bar"><button type="button" class="card-btn-explore" data-open-modal="decode-design">Explorar Decode Design →</button></div>
+      </article>
+      <article class="software-card app-decode-fig" id="card-decode-fig" data-slug="decode-fig">
+        <div class="card-eyebrow"><span class="card-number" style="background:#00e599;">08</span><span class="card-category">Design de interfaces</span><a class="card-github-link" href="https://github.com/Kaiqueaurelio/decode-open-source-hub/tree/main/apps/decode-fig" target="_blank" rel="noopener noreferrer">GITHUB ↗</a></div>
+        <button type="button" class="card-media" data-open-modal="decode-fig" aria-label="Explorar Decode Fig"><img class="card-hero-img" src="assets/apps/figcraft/hero.webp" alt="Tela do Decode Fig" loading="lazy"></button>
+        <div class="card-main-content">
+          <div class="card-icon-box" style="background:#053322; border-color:#00e59933;"><img class="card-app-icon-img" src="assets/app-icons/decode-fig.png" alt="" loading="lazy"></div>
+          <div class="card-title-group">
+            <h3 class="card-title"><span class="brand-prefix">Decode</span><span class="craft-suffix" style="color:#00e599;">Fig</span></h3>
+            <p class="card-tagline">Design de interfaces e prototipagem open source, em Rust.</p>
+          </div>
+        </div>
+        <p class="card-meta-line"><span class="card-stage">Alpha inicial</span><span class="card-availability">Instaladores prontos</span><span class="card-platform">Windows</span><span class="card-platform">Linux</span></p>
+        <div class="card-action-bar"><button type="button" class="card-btn-explore" data-open-modal="decode-fig">Explorar Decode Fig →</button></div>
+      </article>
+      <article class="software-card app-decode-sound" id="card-decode-sound" data-slug="decode-sound">
+        <div class="card-eyebrow"><span class="card-number" style="background:#38bdf8;">09</span><span class="card-category">Estação de áudio digital</span><a class="card-github-link" href="https://github.com/Kaiqueaurelio/decode-open-source-hub/tree/main/apps/decode-sound" target="_blank" rel="noopener noreferrer">GITHUB ↗</a></div>
+        <button type="button" class="card-media" data-open-modal="decode-sound" aria-label="Explorar Decode Sound"><img class="card-hero-img" src="assets/apps/soundcraft/hero.webp" alt="Tela do Decode Sound" loading="lazy"></button>
+        <div class="card-main-content">
+          <div class="card-icon-box" style="background:#082838; border-color:#38bdf833;"><img class="card-app-icon-img" src="assets/app-icons/decode-sound.png" alt="" loading="lazy"></div>
+          <div class="card-title-group">
+            <h3 class="card-title"><span class="brand-prefix">Decode</span><span class="craft-suffix" style="color:#38bdf8;">Sound</span></h3>
+            <p class="card-tagline">Gravação, edição e mixagem de áudio em Rust.</p>
+          </div>
+        </div>
+        <p class="card-meta-line"><span class="card-stage">Em desenvolvimento</span><span class="card-availability">Instaladores prontos</span><span class="card-platform">Windows</span><span class="card-platform">Linux</span></p>
+        <div class="card-action-bar"><button type="button" class="card-btn-explore" data-open-modal="decode-sound">Explorar Decode Sound →</button></div>
+      </article>
+      <article class="software-card app-decode-word" id="card-decode-word" data-slug="decode-word">
+        <div class="card-eyebrow"><span class="card-number" style="background:#60a5fa;">10</span><span class="card-category">Processador de texto</span><a class="card-github-link" href="https://github.com/Kaiqueaurelio/decode-open-source-hub/tree/main/apps/decode-word" target="_blank" rel="noopener noreferrer">GITHUB ↗</a></div>
+        <button type="button" class="card-media" data-open-modal="decode-word" aria-label="Explorar Decode Word"><img class="card-hero-img" src="assets/apps/wordcraft/hero.webp" alt="Tela do Decode Word" loading="lazy"></button>
+        <div class="card-main-content">
+          <div class="card-icon-box" style="background:#112242; border-color:#60a5fa33;"><img class="card-app-icon-img" src="assets/app-icons/decode-word.png" alt="" loading="lazy"></div>
+          <div class="card-title-group">
+            <h3 class="card-title"><span class="brand-prefix">Decode</span><span class="craft-suffix" style="color:#60a5fa;">Word</span></h3>
+            <p class="card-tagline">Processamento de texto rápido e open source, em Rust.</p>
+          </div>
+        </div>
+        <p class="card-meta-line"><span class="card-stage">Em desenvolvimento</span><span class="card-availability">Instaladores prontos</span><span class="card-platform">Windows</span><span class="card-platform">Linux</span></p>
+        <div class="card-action-bar"><button type="button" class="card-btn-explore" data-open-modal="decode-word">Explorar Decode Word →</button></div>
+      </article>
+      <article class="software-card app-decode-deck" id="card-decode-deck" data-slug="decode-deck">
+        <div class="card-eyebrow"><span class="card-number" style="background:#f43f5e;">11</span><span class="card-category">Apresentações</span><a class="card-github-link" href="https://github.com/Kaiqueaurelio/decode-open-source-hub/tree/main/apps/decode-deck" target="_blank" rel="noopener noreferrer">GITHUB ↗</a></div>
+        <button type="button" class="card-media" data-open-modal="decode-deck" aria-label="Explorar Decode Deck"><img class="card-hero-img" src="assets/apps/deckcraft/hero.webp" alt="Tela do Decode Deck" loading="lazy"></button>
+        <div class="card-main-content">
+          <div class="card-icon-box" style="background:#380d17; border-color:#f43f5e33;"><img class="card-app-icon-img" src="assets/app-icons/decode-deck.png" alt="" loading="lazy"></div>
+          <div class="card-title-group">
+            <h3 class="card-title"><span class="brand-prefix">Decode</span><span class="craft-suffix" style="color:#f43f5e;">Deck</span></h3>
+            <p class="card-tagline">Apresentações e slides dinâmicos, em Rust.</p>
+          </div>
+        </div>
+        <p class="card-meta-line"><span class="card-stage">Em desenvolvimento</span><span class="card-availability">Instaladores prontos</span><span class="card-platform">Windows</span><span class="card-platform">Linux</span></p>
+        <div class="card-action-bar"><button type="button" class="card-btn-explore" data-open-modal="decode-deck">Explorar Decode Deck →</button></div>
+      </article>
+      <article class="software-card app-decode-cad" id="card-decode-cad" data-slug="decode-cad">
+        <div class="card-eyebrow"><span class="card-number" style="background:#14b8a6;">12</span><span class="card-category">CAD e desenho técnico</span><a class="card-github-link" href="https://github.com/Kaiqueaurelio/decodecad" target="_blank" rel="noopener noreferrer">GITHUB ↗</a></div>
+        <button type="button" class="card-media" data-open-modal="decode-cad" aria-label="Explorar Decode CAD"><img class="card-hero-img" src="assets/apps/cadcraft/hero.webp" alt="Tela do Decode CAD" loading="lazy"></button>
+        <div class="card-main-content">
+          <div class="card-icon-box" style="background:#092e29; border-color:#14b8a633;"><img class="card-app-icon-img" src="assets/app-icons/decode-cad.png" alt="" loading="lazy"></div>
+          <div class="card-title-group">
+            <h3 class="card-title"><span class="brand-prefix">Decode</span><span class="craft-suffix" style="color:#14b8a6;">CAD</span></h3>
+            <p class="card-tagline">CAD 2D/3D open source para desenho técnico, em Rust.</p>
+          </div>
+        </div>
+        <p class="card-meta-line"><span class="card-stage">Em desenvolvimento</span><span class="card-availability">Instaladores prontos</span><span class="card-platform">Windows</span><span class="card-platform">Linux</span></p>
+        <div class="card-action-bar"><button type="button" class="card-btn-explore" data-open-modal="decode-cad">Explorar Decode CAD →</button></div>
+      </article>
+      <article class="software-card app-decode-grid" id="card-decode-grid" data-slug="decode-grid">
+        <div class="card-eyebrow"><span class="card-number" style="background:#22c55e;">13</span><span class="card-category">Planilhas e dados</span><a class="card-github-link" href="https://github.com/Kaiqueaurelio/decode-open-source-hub/tree/main/apps/decode-grid" target="_blank" rel="noopener noreferrer">GITHUB ↗</a></div>
+        <button type="button" class="card-media" data-open-modal="decode-grid" aria-label="Explorar Decode Grid"><img class="card-hero-img" src="assets/apps/gridcraft/hero.webp" alt="Tela do Decode Grid" loading="lazy"></button>
+        <div class="card-main-content">
+          <div class="card-icon-box" style="background:#093315; border-color:#22c55e33;"><img class="card-app-icon-img" src="assets/app-icons/decode-grid.png" alt="" loading="lazy"></div>
+          <div class="card-title-group">
+            <h3 class="card-title"><span class="brand-prefix">Decode</span><span class="craft-suffix" style="color:#22c55e;">Grid</span></h3>
+            <p class="card-tagline">Planilhas e análise de dados open source, em Rust.</p>
+          </div>
+        </div>
+        <p class="card-meta-line"><span class="card-stage">Em desenvolvimento</span><span class="card-availability">Instaladores prontos</span><span class="card-platform">Windows</span><span class="card-platform">Linux</span></p>
+        <div class="card-action-bar"><button type="button" class="card-btn-explore" data-open-modal="decode-grid">Explorar Decode Grid →</button></div>
+      </article>
+      <article class="software-card app-decode-craft" id="card-decode-craft" data-slug="decode-craft">
+        <div class="card-eyebrow"><span class="card-number" style="background:#a855f7;">14</span><span class="card-category">Estúdio de IA generativa</span><a class="card-github-link" href="https://github.com/Kaiqueaurelio/decode-open-source-hub/tree/main/apps/decode-craft" target="_blank" rel="noopener noreferrer">GITHUB ↗</a></div>
+        <button type="button" class="card-media" data-open-modal="decode-craft" aria-label="Explorar DecodeCraft"><span class="card-hero-fallback" style="background:#2e1065;"><img class="card-hero-icon" src="assets/app-icons/decode-craft.png" alt="" loading="lazy"></span></button>
+        <div class="card-main-content">
+          <div class="card-icon-box" style="background:#2e1065; border-color:#a855f733;"><img class="card-app-icon-img" src="assets/app-icons/decode-craft.png" alt="" loading="lazy"></div>
+          <div class="card-title-group">
+            <h3 class="card-title"><span class="brand-prefix">Decode</span><span class="craft-suffix" style="color:#a855f7;">Craft</span></h3>
+            <p class="card-tagline">Estúdio de IA generativa para imagens, splats 3D e áudio em Rust.</p>
+          </div>
+        </div>
+        <p class="card-meta-line"><span class="card-stage">Alpha inicial</span><span class="card-availability">Código-fonte</span><span class="card-platform">macOS</span><span class="card-platform">Windows</span><span class="card-platform">Linux</span></p>
+        <div class="card-action-bar"><button type="button" class="card-btn-explore" data-open-modal="decode-craft">Explorar DecodeCraft →</button></div>
+      </article>
+      <article class="software-card app-decode-craftx" id="card-decode-craftx" data-slug="decode-craftx">
+        <div class="card-eyebrow"><span class="card-number" style="background:#ec4899;">15</span><span class="card-category">Plataforma multimodal de IA</span><a class="card-github-link" href="https://github.com/Kaiqueaurelio/decode-open-source-hub/tree/main/apps/decode-craftx" target="_blank" rel="noopener noreferrer">GITHUB ↗</a></div>
+        <button type="button" class="card-media" data-open-modal="decode-craftx" aria-label="Explorar DecodeCraftX"><span class="card-hero-fallback" style="background:#500724;"><img class="card-hero-icon" src="assets/app-icons/decode-craftx.png" alt="" loading="lazy"></span></button>
+        <div class="card-main-content">
+          <div class="card-icon-box" style="background:#500724; border-color:#ec489933;"><img class="card-app-icon-img" src="assets/app-icons/decode-craftx.png" alt="" loading="lazy"></div>
+          <div class="card-title-group">
+            <h3 class="card-title"><span class="brand-prefix">Decode</span><span class="craft-suffix" style="color:#ec4899;">CraftX</span></h3>
+            <p class="card-tagline">Plataforma multimodal de criação e IA generativa com Tauri e React.</p>
+          </div>
+        </div>
+        <p class="card-meta-line"><span class="card-stage">Em desenvolvimento</span><span class="card-availability">Código-fonte</span><span class="card-platform">macOS</span><span class="card-platform">Windows</span><span class="card-platform">Linux</span><span class="card-platform">Web</span></p>
+        <div class="card-action-bar"><button type="button" class="card-btn-explore" data-open-modal="decode-craftx">Explorar DecodeCraftX →</button></div>
+      </article>
+      <article class="software-card app-decode-clip" id="card-decode-clip" data-slug="decode-clip">
+        <div class="card-eyebrow"><span class="card-number" style="background:#06b6d4;">16</span><span class="card-category">Vídeo e IA</span><a class="card-github-link" href="https://github.com/Kaiqueaurelio/decode-open-source-hub/tree/main/apps/decode-clip" target="_blank" rel="noopener noreferrer">GITHUB ↗</a></div>
+        <button type="button" class="card-media" data-open-modal="decode-clip" aria-label="Explorar DecodeClip"><span class="card-hero-fallback" style="background:#083344;"><img class="card-hero-icon" src="assets/app-icons/decode-clip.png" alt="" loading="lazy"></span></button>
+        <div class="card-main-content">
+          <div class="card-icon-box" style="background:#083344; border-color:#06b6d433;"><img class="card-app-icon-img" src="assets/app-icons/decode-clip.png" alt="" loading="lazy"></div>
+          <div class="card-title-group">
+            <h3 class="card-title"><span class="brand-prefix">Decode</span><span class="craft-suffix" style="color:#06b6d4;">Clip</span></h3>
+            <p class="card-tagline">Geração e edição inteligente de clipes e cortes virais com IA.</p>
+          </div>
+        </div>
+        <p class="card-meta-line"><span class="card-stage">Disponível</span><span class="card-availability">Código-fonte</span><span class="card-platform">Linux</span><span class="card-platform">Windows</span><span class="card-platform">macOS</span><span class="card-platform">Docker</span></p>
+        <div class="card-action-bar"><button type="button" class="card-btn-explore" data-open-modal="decode-clip">Explorar DecodeClip →</button></div>
+      </article>
+      <article class="software-card app-decode-launcher" id="card-decode-launcher" data-slug="decode-launcher">
+        <div class="card-eyebrow"><span class="card-number" style="background:#fbbf24;">17</span><span class="card-category">Launchers e utilitários</span><a class="card-github-link" href="https://github.com/Kaiqueaurelio/decode-open-source-hub/tree/main/launcher" target="_blank" rel="noopener noreferrer">GITHUB ↗</a></div>
+        <button type="button" class="card-media" data-open-modal="decode-launcher" aria-label="Explorar Decode Launcher"><span class="card-hero-fallback" style="background:#382905;"><img class="card-hero-icon" src="assets/app-icons/decode-launcher.png" alt="" loading="lazy"></span></button>
+        <div class="card-main-content">
+          <div class="card-icon-box" style="background:#382905; border-color:#fbbf2433;"><img class="card-app-icon-img" src="assets/app-icons/decode-launcher.png" alt="" loading="lazy"></div>
+          <div class="card-title-group">
+            <h3 class="card-title"><span class="brand-prefix">Decode</span><span class="craft-suffix" style="color:#fbbf24;">Launcher</span></h3>
+            <p class="card-tagline">Instala todos os apps da suíte e mantém tudo atualizado.</p>
+          </div>
+        </div>
+        <p class="card-meta-line"><span class="card-stage">Alpha inicial</span><span class="card-availability">Instaladores prontos</span><span class="card-platform">Windows</span><span class="card-platform">Linux</span><span class="card-platform">macOS</span></p>
+        <div class="card-action-bar"><button type="button" class="card-btn-explore" data-open-modal="decode-launcher">Explorar Decode Launcher →</button></div>
+      </article>
+      <!-- static-cards:end -->
+    </div>
+  </main>
+
+  <!-- 03 · Princípios -->
+  <section class="principles" id="principios">
+    <p class="section-eyebrow"><span>03 / Princípios</span><span class="eyebrow-meta">Rust · Nativo · Local</span></p>
+    <div class="principles-intro">
+      <h2>Construído do<br>jeito difícil.</h2>
+      <p>Cada aplicativo da suíte Decode segue as mesmas regras.</p>
+    </div>
+    <ol class="principles-grid">
+      <li><span class="principle-number">01</span><h3>Código aberto</h3><p>O código está no GitHub sob licenças permissivas, com atribuições preservadas. Leia, faça fork, construa em cima.</p></li>
+      <li><span class="principle-number">02</span><h3>Nativo, sem invólucro</h3><p>Rust compilado para aplicativos reais de Windows e Linux, com aceleração por GPU. Sem Electron, sem web views pesadas.</p></li>
+      <li><span class="principle-number">03</span><h3>Familiar desde o primeiro dia</h3><p>Layouts, ferramentas e atalhos que profissionais já conhecem, sem reaprender tudo do zero.</p></li>
+      <li><span class="principle-number">04</span><h3>Seus arquivos, sua máquina</h3><p>Tudo roda localmente, nos seus arquivos. Sem nuvem obrigatória entre você e o seu trabalho.</p></li>
+      <li><span class="principle-number">05</span><h3>Pronto para agentes</h3><p>CLI, canal de eventos JSON e servidores MCP para automação e agentes de IA controlarem os apps.</p></li>
+      <li><span class="principle-number">06</span><h3>Também no navegador</h3><p>Parte da suíte compila para WebAssembly e roda em uma aba do navegador, sem instalação.</p></li>
+    </ol>
+  </section>
+
+  <!-- 04 · Também da Decode -->
+  <section class="studio" id="studio">
+    <p class="section-eyebrow"><span>04 / Também da Decode</span><span class="eyebrow-meta">IA generativa</span></p>
+    <div class="principles-intro">
+      <h2>O estúdio de IA<br>da suíte.</h2>
+      <p>DecodeCraft, DecodeCraftX e DecodeClip são a frente generativa da Decode: imagens, 3D, vídeo e clipes com IA, no mesmo monorepo e sob as mesmas regras de código aberto. Hoje eles vivem como código-fonte; os instaladores chegam pelas releases do hub.</p>
+      <p><a class="studio-link" href="https://github.com/Kaiqueaurelio/decode-open-source-hub/tree/main/apps/decode-craft" target="_blank" rel="noopener noreferrer">Explorar o DecodeCraft ↗</a></p>
     </div>
   </section>
 
-  <!-- Main Grid Section -->
-  <main class="launcher-main-container" id="lineup">
-    <p id="error-state" class="catalog-status" role="status" hidden></p>
-    <div class="software-grid id="software-grid" aria-live="polite">
-      <div class="software-card app-decode-craft" id="card-decode-craft" data-slug="decode-craft">
-        <span aria-hidden="true" class="card-hover-accent" style="background:#a855f7;"></span>
-        <div class="card-header-bar">
-          <span class="card-version-badge" style="color:#a855f7;">v0.8.3</span>
-          <a class="card-github-link" href="https://github.com/Kaiqueaurelio/decode-open-source-hub/tree/main/apps/decode-craft" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
-        </div>
-        <div class="card-main-content">
-          <div class="card-icon-box" style="background:rgba(255,255,255,0.06); border-color:#a855f733;">
-            <img class="card-app-icon-img" src="assets/app-icons/decode-craft.png" alt="DecodeCraft" loading="lazy">
-          </div>
-          <div class="card-title-group">
-            <h3 class="card-title">
-              <span class="brand-prefix">Decode</span><span class="craft-suffix" style="color:#a855f7;">Craft</span>
-            </h3>
-            <p class="card-tagline">Estúdio de IA generativa para imagens, splats 3D e áudio em Rust</p>
-          </div>
-        </div>
-        <p class="card-description">O DecodeCraft é uma estação de trabalho para criação visual com inteligência artificial desenvolvida em Rust. Suporta geração de imagens neurais, síntese e visualização de gaussian splatting 3D, controle de prompts avançados e pipeline local acelerado por GPU com arquitetura limpa de código aberto.</p>
-        <p class="card-last-updated">Última atualização: 28 de out. de 2026</p>
-        <div class="card-action-bar">
-          <a class="card-btn-download" href="https://github.com/Kaiqueaurelio/decode-open-source-hub/releases" target="_blank" rel="noopener noreferrer">
-            <span>ABRIR / BAIXAR</span>
-          </a>
-          <button type="button" class="card-explore-trigger" data-open-modal="decode-craft" title="Mais opções para DecodeCraft">
-            <span>···</span>
-          </button>
-        </div>
-      </div>
-      <div class="software-card app-decode-craftx" id="card-decode-craftx" data-slug="decode-craftx">
-        <span aria-hidden="true" class="card-hover-accent" style="background:#ec4899;"></span>
-        <div class="card-header-bar">
-          <span class="card-version-badge" style="color:#ec4899;">v0.8.3</span>
-          <a class="card-github-link" href="https://github.com/Kaiqueaurelio/decode-open-source-hub/tree/main/apps/decode-craftx" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
-        </div>
-        <div class="card-main-content">
-          <div class="card-icon-box" style="background:rgba(255,255,255,0.06); border-color:#ec489933;">
-            <img class="card-app-icon-img" src="assets/app-icons/decode-craftx.png" alt="DecodeCraftX" loading="lazy">
-          </div>
-          <div class="card-title-group">
-            <h3 class="card-title">
-              <span class="brand-prefix">Decode</span><span class="craft-suffix" style="color:#ec4899;">CraftX</span>
-            </h3>
-            <p class="card-tagline">Plataforma multimodal avançada de criação e IA generativa com Tauri e React</p>
-          </div>
-        </div>
-        <p class="card-description">O DecodeCraftX expande o ecossistema criativo da Decode com interface multimodal de alta reatividade baseada em Tauri e React. Integra modelos de visão, geração procedural, automação criativa e gerenciamento de projetos em nuvem e local.</p>
-        <p class="card-last-updated">Última atualização: 28 de out. de 2026</p>
-        <div class="card-action-bar">
-          <a class="card-btn-download" href="https://github.com/Kaiqueaurelio/decode-open-source-hub/releases" target="_blank" rel="noopener noreferrer">
-            <span>ABRIR / BAIXAR</span>
-          </a>
-          <button type="button" class="card-explore-trigger" data-open-modal="decode-craftx" title="Mais opções para DecodeCraftX">
-            <span>···</span>
-          </button>
-        </div>
-      </div>
-      <div class="software-card app-decode-clip" id="card-decode-clip" data-slug="decode-clip">
-        <span aria-hidden="true" class="card-hover-accent" style="background:#06b6d4;"></span>
-        <div class="card-header-bar">
-          <span class="card-version-badge" style="color:#06b6d4;">v0.8.3</span>
-          <a class="card-github-link" href="https://github.com/Kaiqueaurelio/decode-open-source-hub/tree/main/apps/decode-clip" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
-        </div>
-        <div class="card-main-content">
-          <div class="card-icon-box" style="background:rgba(255,255,255,0.06); border-color:#06b6d433;">
-            <img class="card-app-icon-img" src="assets/app-icons/decode-clip.png" alt="DecodeClip" loading="lazy">
-          </div>
-          <div class="card-title-group">
-            <h3 class="card-title">
-              <span class="brand-prefix">Decode</span><span class="craft-suffix" style="color:#06b6d4;">Clip</span>
-            </h3>
-            <p class="card-tagline">Geração e edição inteligente de clipes e cortes virais com IA</p>
-          </div>
-        </div>
-        <p class="card-description">Plataforma open-source completa para transformar vídeos longos em clipes virais verticais com reenquadramento inteligente, legendas dinâmicas, detecção de rostos e automação com MCP.</p>
-        <p class="card-last-updated">Última atualização: 28 de out. de 2026</p>
-        <div class="card-action-bar">
-          <a class="card-btn-download" href="https://github.com/Kaiqueaurelio/decode-open-source-hub/releases" target="_blank" rel="noopener noreferrer">
-            <span>ABRIR / BAIXAR</span>
-          </a>
-          <button type="button" class="card-explore-trigger" data-open-modal="decode-clip" title="Mais opções para DecodeClip">
-            <span>···</span>
-          </button>
-        </div>
-      </div>
-      <div class="software-card app-decode-launcher" id="card-decode-launcher" data-slug="decode-launcher">
-        <span aria-hidden="true" class="card-hover-accent" style="background:#fbbf24;"></span>
-        <div class="card-header-bar">
-          <span class="card-version-badge" style="color:#fbbf24;">v0.8.3</span>
-          <a class="card-github-link" href="https://github.com/Kaiqueaurelio/decode-open-source-hub/tree/main/launcher" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
-        </div>
-        <div class="card-main-content">
-          <div class="card-icon-box" style="background:rgba(255,255,255,0.06); border-color:#fbbf2433;">
-            <img class="card-app-icon-img" src="assets/app-icons/decode-launcher.png" alt="Decode Launcher" loading="lazy">
-          </div>
-          <div class="card-title-group">
-            <h3 class="card-title">
-              <span class="brand-prefix">Decode</span><span class="craft-suffix" style="color:#fbbf24;">Launcher</span>
-            </h3>
-            <p class="card-tagline">Instalador e atualizador da Decode App Suite</p>
-          </div>
-        </div>
-        <p class="card-description">Launcher nativo escrito em Rust para descobrir, instalar, abrir e atualizar os aplicativos da suíte Decode. A documentação oficial descreve pacotes por sistema, verificação SHA-256, idiomas e versões desktop e WebAssembly. O projeto informa estágio early alpha; confira releases e requisitos antes de utilizar.</p>
-        <p class="card-last-updated">Última atualização: 28 de out. de 2026</p>
-        <div class="card-action-bar">
-          <a class="card-btn-download" href="https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/latest/download/decode-launcher.exe" target="_blank" rel="noopener noreferrer">
-            <span>ABRIR / BAIXAR</span>
-          </a>
-          <button type="button" class="card-explore-trigger" data-open-modal="decode-launcher" title="Mais opções para Decode Launcher">
-            <span>···</span>
-          </button>
-        </div>
-      </div>
+  <section class="final-cta">
+    <p class="cta-eyebrow">Código aberto · Grátis</p>
+    <h2>Construa<br>com a <em>gente</em>.</h2>
+    <p>Compilações iniciais, roadmaps e quem faz a suíte Decode estão no GitHub.</p>
+    <p><a class="btn-launcher-download primary" href="https://github.com/Kaiqueaurelio/decode-open-source-hub" target="_blank" rel="noopener noreferrer"><span>Participar no GitHub ↗</span></a></p>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <span class="launcher-brand-title">DECODE</span>
+      <p>Dezesseis aplicativos open source e o Decode Launcher, mantidos pela Decode Analytics.</p>
+      <p class="footer-email">decoanalytics@outlook.com.br</p>
     </div>
-  </main>
+    <nav aria-label="Apps"><h3>Apps</h3><a href="#card-decode-photo">Decode Photo</a><a href="#card-decode-film">Decode Film</a><a href="#card-decode-pdf">Decode PDF</a><a href="#card-decode-cad">Decode CAD</a><a href="#lineup">Todos os apps</a></nav>
+    <nav aria-label="Baixar"><h3>Baixar</h3><a href="https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/latest" target="_blank" rel="noopener noreferrer">Última release</a><a href="https://github.com/Kaiqueaurelio/decode-open-source-hub/releases" target="_blank" rel="noopener noreferrer">Todas as releases</a><a href="docs/GUIA_DE_DOWNLOAD_E_INSTALACAO.md">Guia de instalação</a></nav>
+    <nav aria-label="Código"><h3>Código</h3><a href="https://github.com/Kaiqueaurelio/decode-open-source-hub" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://github.com/Kaiqueaurelio/decode-open-source-hub/tree/main/apps" target="_blank" rel="noopener noreferrer">Apps no monorepo</a><a href="https://github.com/Kaiqueaurelio/decode-open-source-hub/tree/main/launcher" target="_blank" rel="noopener noreferrer">Decode Launcher</a></nav>
+    <nav aria-label="Decode Analytics"><h3>Decode Analytics</h3><a href="https://www.instagram.com/decode.analytics/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://github.com/Kaiqueaurelio/decode-open-source-hub/discussions" target="_blank" rel="noopener noreferrer">Discussões</a><a href="https://decode-open-source-hub.vercel.app">Catálogo web</a></nav>
+  </footer>
+  <div class="footer-bar">
+    <span>© Decode Analytics — código aberto, licenças e atribuições em cada app</span>
+    <span class="footer-bar-status"><span class="status-dot"></span>Catálogo via GitHub</span>
+  </div>
+  </div>
 
   <!-- App Detail Modal Dialog -->
   <div class="app-modal-backdrop" id="app-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="app-modal-dialog">
       <button class="modal-close-btn" id="modal-close" type="button" aria-label="Fechar janela">✕</button>
-
       <div class="modal-body-content" style="padding: 24px;">
+        <img class="modal-hero-img" id="modal-hero-img" src="" alt="" hidden>
         <div class="modal-head-row" style="display:flex; align-items:center; gap:16px; margin-bottom:16px;">
-          <img class="modal-app-icon" id="modal-icon-img" src="assets/app-icons/decode-craft.png" alt="" style="width:52px; height:52px; border-radius:12px;">
+          <img class="modal-app-icon" id="modal-icon-img" src="assets/app-icons/decode-photo.png" alt="" style="width:52px; height:52px; border-radius:12px;">
           <div class="modal-head-text">
-            <h2 id="modal-title" style="margin:0; font-size:1.35rem; font-weight:800; color:#fff;">DecodeCraft</h2>
-            <p class="hud-label text-muted" id="modal-role" style="margin:4px 0 0; color:#8a8f9d; font-size:13px;">01 · Estúdio criativo · Suíte Decode</p>
+            <h2 id="modal-title" style="margin:0; font-size:1.35rem; font-weight:800;">Decode Photo</h2>
+            <p class="hud-label text-muted" id="modal-role" style="margin:4px 0 0; font-size:13px;">01 · Editor de imagens · Suíte Decode</p>
           </div>
         </div>
-
-        <p class="modal-description" id="modal-desc" style="color:#a0a5b2; font-size:13.5px; line-height:1.6; margin-bottom:18px;">
-          Estúdio de IA generativa para criação visual e experiências 3D.
-        </p>
-
-        <div style="background:#14151b; border:1px solid #242630; border-radius:4px; padding:12px; margin-bottom:18px;">
-          <p style="margin:0 0 6px; font-family:var(--font-mono); font-size:11px; color:#767a86; text-transform:uppercase;">Compilação rápida via Cargo / Rust:</p>
-          <code id="modal-cmd" style="font-family:var(--font-mono); font-size:12.5px; color:#38bdf8; word-break:break-all;">cd apps/decode-craft && cargo run --release</code>
+        <p class="modal-description" id="modal-desc" style="font-size:13.5px; line-height:1.6; margin-bottom:18px;"></p>
+        <div class="modal-cmd-box">
+          <p>Compilação rápida via Cargo / Rust:</p>
+          <code id="modal-cmd">cd apps/decode-photo &amp;&amp; cargo run --release</code>
         </div>
-
         <div class="modal-actions-row" style="display:flex; gap:10px; flex-wrap:wrap;">
-          <a class="modal-btn-primary" id="modal-download-link" href="#" target="_blank" rel="noopener noreferrer" style="flex:1; height:40px; background:#2563eb; color:#fff; border-radius:4px; display:flex; align-items:center; justify-content:center; text-decoration:none; font-weight:700; font-size:12px; letter-spacing:0.05em;">
-            ↓ Baixar Binário
-          </a>
-          <a class="modal-btn-secondary" id="modal-github-link" href="#" target="_blank" rel="noopener noreferrer" style="height:40px; padding:0 16px; background:#1e2029; color:#fff; border:1px solid #2d303d; border-radius:4px; display:flex; align-items:center; justify-content:center; text-decoration:none; font-weight:700; font-size:12px;">
-            Código no GitHub ↗
-          </a>
+          <a class="modal-btn-primary" id="modal-download-link" href="#" target="_blank" rel="noopener noreferrer">Ver instaladores</a>
+          <a class="modal-btn-secondary" id="modal-github-link" href="#" target="_blank" rel="noopener noreferrer">Código no GitHub ↗</a>
         </div>
       </div>
     </div>
@@ -342,39 +438,17 @@
   <div class="app-modal-backdrop" id="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-title" style="display:none;">
     <div class="app-modal-dialog" style="max-width:480px; padding:24px;">
       <button class="modal-close-btn" id="settings-close" type="button" aria-label="Fechar janela">✕</button>
-      <h2 id="settings-title" style="margin:0 0 8px; color:#fff; font-size:1.35rem;">Decode Open Source Hub</h2>
-      <p style="color:#8a8f9d; font-size:13px; margin:0 0 16px;">Ecossistema completo de software livre para criadores e engenheiros.</p>
-      
-      <div style="background:#14151b; border:1px solid #242630; border-radius:6px; padding:16px; margin-bottom:16px; font-size:13px; line-height:1.6; color:#a0a5b2;">
-        <p style="margin:0 0 6px;"><strong>Mantenedora:</strong> Decode Analytics</p>
-        <p style="margin:0 0 6px;"><strong>Sede:</strong> Presidente Prudente — SP, Brasil</p>
-        <p style="margin:0 0 6px;"><strong>Instagram:</strong> <a href="https://www.instagram.com/decode.analytics/" target="_blank" style="color:#38bdf8;">@decode.analytics</a></p>
-        <p style="margin:0;"><strong>E-mail:</strong> decoanalytics@outlook.com.br</p>
+      <h2 id="settings-title" style="margin:0 0 8px; font-size:1.35rem;">Decode Open Source Hub</h2>
+      <p style="font-size:13px; margin:0 0 16px;">Dezesseis aplicativos open source e o Decode Launcher, mantidos pela Decode Analytics.</p>
+      <div class="settings-box">
+        <p><strong>Mantenedora:</strong> Decode Analytics</p>
+        <p><strong>Instagram:</strong> <a href="https://www.instagram.com/decode.analytics/" target="_blank" rel="noopener noreferrer">@decode.analytics</a></p>
+        <p><strong>E-mail:</strong> decoanalytics@outlook.com.br</p>
       </div>
-
       <div style="text-align:right;">
-        <button id="settings-done-btn" type="button" style="background:#2563eb; color:#fff; border:none; border-radius:4px; padding:8px 18px; font-weight:700; cursor:pointer;">
-          Fechar
-        </button>
+        <button id="settings-done-btn" type="button" class="btn-launcher-download primary">Fechar</button>
       </div>
     </div>
   </div>
-
-  <!-- Bottom Status Bar (Decode Launcher) -->
-  <footer class="launcher-footer-bar">
-    <div class="footer-status">
-      <span class="status-dot"></span>
-      <span class="status-text">VERIFICADO AGORA MESMO · VIA GITHUB</span>
-    </div>
-
-    <div class="footer-socials">
-      <a href="https://kaiqueaurelio.github.io/decode-open-source-hub/" title="Website Oficial" target="_blank" rel="noopener noreferrer">🌐</a>
-      <a href="https://github.com/Kaiqueaurelio/decode-open-source-hub" title="GitHub Monorepo" target="_blank" rel="noopener noreferrer">🐙</a>
-      <a href="https://github.com/Kaiqueaurelio/decode-open-source-hub/discussions" title="Discussões e Comunidade" target="_blank" rel="noopener noreferrer">💬</a>
-      <a href="https://x.com/decoanalytics" title="X / Twitter" target="_blank" rel="noopener noreferrer">𝕏</a>
-      <a href="https://www.instagram.com/decode.analytics/" title="Instagram Oficial: @decode.analytics" target="_blank" rel="noopener noreferrer">📸</a>
-      <a href="https://www.linkedin.com/company/decodeanalytics" title="LinkedIn Oficial" target="_blank" rel="noopener noreferrer">💼</a>
-    </div>
-  </footer>
 </body>
 </html>

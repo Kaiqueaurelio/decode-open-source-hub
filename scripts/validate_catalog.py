@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate all Decode suite apps and launcher utility."""
+"""Validate the Decode lineup: 16 suite apps plus the launcher utility."""
 import json
 import re
 import sys
@@ -9,20 +9,30 @@ from urllib.parse import urlparse
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "data" / "software.json"
 REQUIRED = {
-    "slug", "name", "icon", "category", "kind", "tagline", "description",
-    "platforms", "license", "licenseUrl", "websiteUrl", "sourceUrl",
-    "downloadUrl", "tags", "stage", "featured",
+    "number", "slug", "name", "icon", "hero", "category", "kind", "tagline",
+    "description", "platforms", "installers", "license", "licenseUrl",
+    "websiteUrl", "sourceUrl", "downloadUrl", "tags", "stage", "featured",
 }
-OPTIONAL = {
-    "downloadWindows", "downloadWindowsExe", "downloadLinux", "downloadMacOS",
-}
+OPTIONAL = {"downloadWindows", "downloadWindowsExe", "downloadLinux", "downloadMacOS"}
+EXPECTED_ORDER = [
+    "decode-photo", "decode-vector", "decode-film", "decode-light",
+    "decode-pdf", "decode-effect", "decode-design", "decode-fig",
+    "decode-sound", "decode-word", "decode-deck", "decode-cad",
+    "decode-grid", "decode-craft", "decode-craftx", "decode-clip",
+    "decode-launcher",
+]
+# Apps compiled by .github/workflows/build-apps.yml (Linux + Windows packages
+# published on the hub releases). Craft/CraftX/Clip are source-only for now.
+WITH_INSTALLERS = set(EXPECTED_ORDER[:13]) | {"decode-launcher"}
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+
 
 def is_https(value):
     if not isinstance(value, str) or not value.strip():
         return False
     parsed = urlparse(value.strip())
     return parsed.scheme == "https" and bool(parsed.netloc)
+
 
 def main():
     errors = []
@@ -37,6 +47,8 @@ def main():
     if not isinstance(items, list):
         print("ERRO: raiz deve ser lista.")
         return 1
+    if [item.get("slug") for item in items if isinstance(item, dict)] != EXPECTED_ORDER:
+        errors.append(f"ordem do lineup deve ser {EXPECTED_ORDER}.")
 
     seen_slugs = set()
     for idx, item in enumerate(items, 1):
@@ -48,13 +60,25 @@ def main():
         if missing:
             errors.append(f"{prefix}: campos obrigatórios ausentes: {sorted(missing)}.")
             continue
+        extra = set(item.keys()) - REQUIRED - OPTIONAL
+        if extra:
+            errors.append(f"{prefix}: campos desconhecidos: {sorted(extra)}.")
         slug = item.get("slug", "")
         if not SLUG_RE.match(slug):
             errors.append(f"{prefix}: slug inválido: {slug!r}.")
         if slug in seen_slugs:
             errors.append(f"{prefix}: slug duplicado: {slug!r}.")
         seen_slugs.add(slug)
-
+        if item.get("number") != f"{idx:02d}":
+            errors.append(f"{prefix}: number deve ser {idx:02d}.")
+        if bool(item.get("installers")) != (slug in WITH_INSTALLERS):
+            errors.append(f"{prefix}: installers inconsistente com o workflow de build.")
+        for asset_field in ("icon", "hero"):
+            asset = item.get(asset_field) or ""
+            if asset and not (ROOT / asset).is_file():
+                errors.append(f"{prefix}: {asset_field} não existe no repo: {asset}.")
+        if slug != "decode-launcher" and not (ROOT / "apps" / slug).is_dir():
+            errors.append(f"{prefix}: diretório apps/{slug} não existe.")
         for url_field in ("licenseUrl", "websiteUrl", "sourceUrl", "downloadUrl"):
             val = item.get(url_field)
             if not is_https(val):
@@ -68,8 +92,10 @@ def main():
             print(f" - {err}")
         return 1
 
-    print(f"Validação do catálogo Decode: OK — {len(items)} aplicativos verificados no monorepo Decode.")
+    print(f"Validação do catálogo Decode: OK — {len(items)} registros "
+          "(16 aplicativos + Decode Launcher).")
     return 0
+
 
 if __name__ == "__main__":
     sys.exit(main())

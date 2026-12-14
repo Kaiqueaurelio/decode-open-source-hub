@@ -1,20 +1,23 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Decode catalog: 15 suite apps plus launcher utility",
+  "title": "Decode catalog: 16 suite apps plus launcher utility",
   "type": "array",
-  "minItems": 14,
-  "maxItems": 16,
+  "minItems": 17,
+  "maxItems": 17,
   "items": {
     "type": "object",
     "required": [
+      "number",
       "slug",
       "name",
       "icon",
+      "hero",
       "category",
       "kind",
       "tagline",
       "description",
       "platforms",
+      "installers",
       "license",
       "licenseUrl",
       "websiteUrl",
@@ -25,54 +28,50 @@
       "featured"
     ],
     "properties": {
+      "number": {
+        "type": "string",
+        "pattern": "^[0-9]{2}$"
+      },
       "slug": {
         "type": "string",
-        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
         "enum": [
-          "photocraft",
-          "vectorcraft",
-          "filmcraft",
-          "lightcraft",
-          "pdfcraft",
-          "effectcraft",
-          "designcraft",
-          "figcraft",
-          "wordcraft",
-          "soundcraft",
-          "deckcraft",
-          "cadcraft",
-          "gridcraft",
+          "decode-photo",
+          "decode-vector",
+          "decode-film",
+          "decode-light",
+          "decode-pdf",
+          "decode-effect",
+          "decode-design",
+          "decode-fig",
+          "decode-sound",
+          "decode-word",
+          "decode-deck",
+          "decode-cad",
+          "decode-grid",
           "decode-craft",
           "decode-craftx",
+          "decode-clip",
           "decode-launcher"
         ]
       },
       "name": {
         "type": "string",
-        "minLength": 1,
-        "description": "Personalized Decode display name; the official project name is preserved as a search tag."
+        "minLength": 1
       },
       "icon": {
         "type": "string",
-        "minLength": 1
+        "pattern": "^assets/app-icons/decode-[a-z]+\\.png$"
+      },
+      "hero": {
+        "type": "string"
       },
       "category": {
         "type": "string",
-        "minLength": 1,
-        "enum": [
-          "Imagem e fotografia",
-          "Design e publicação",
-          "Vídeo e motion",
-          "Documentos e produtividade",
-          "Áudio",
-          "CAD e engenharia",
-          "Launchers e utilitários"
-        ]
+        "minLength": 1
       },
       "kind": {
         "enum": [
           "Aplicativo Decode",
-          "Crafting App",
           "Launcher"
         ]
       },
@@ -87,48 +86,73 @@
       "platforms": {
         "type": "array",
         "minItems": 1,
+        "uniqueItems": true,
         "items": {
           "type": "string",
           "minLength": 1
-        },
-        "uniqueItems": true
+        }
+      },
+      "installers": {
+        "type": "boolean"
       },
       "license": {
-        "const": "MIT OR Apache-2.0"
+        "enum": [
+          "MIT OR Apache-2.0",
+          "AGPL-3.0",
+          "Ver repositório"
+        ]
       },
       "licenseUrl": {
         "type": "string",
         "format": "uri",
-        "pattern": "^https://github\\.com/Kaiqueaurelio/decode-open-source-hub/"
+        "pattern": "^https://github\\.com/Kaiqueaurelio/(decode-open-source-hub|decodecad)"
       },
       "websiteUrl": {
         "type": "string",
-        "format": "uri",
-        "pattern": "^https://(decode-open-source-hub\\.vercel\\.app|decode-open-source-hub-catalog\\.vercel\\.app|kaiqueaurelio\\.github\\.io)"
+        "format": "uri"
       },
       "sourceUrl": {
         "type": "string",
         "format": "uri",
-        "pattern": "^https://github\\.com/Kaiqueaurelio/decode-open-source-hub/"
+        "pattern": "^https://github\\.com/Kaiqueaurelio/(decode-open-source-hub|decodecad)"
       },
       "downloadUrl": {
         "type": "string",
         "format": "uri",
-        "pattern": "^https://github\\.com/Kaiqueaurelio/decode-open-source-hub/"
+        "pattern": "^https://github\\.com/Kaiqueaurelio/(decode-open-source-hub|decodecad)"
       },
       "tags": {
         "type": "array",
+        "uniqueItems": true,
         "items": {
           "type": "string"
-        },
-        "uniqueItems": true
+        }
       },
       "stage": {
-        "type": "string",
-        "minLength": 1
+        "enum": [
+          "Alpha inicial",
+          "Em desenvolvimento",
+          "Disponível"
+        ]
       },
       "featured": {
         "type": "boolean"
+      },
+      "downloadWindows": {
+        "type": "string",
+        "format": "uri"
+      },
+      "downloadWindowsExe": {
+        "type": "string",
+        "format": "uri"
+      },
+      "downloadLinux": {
+        "type": "string",
+        "format": "uri"
+      },
+      "downloadMacOS": {
+        "type": "string",
+        "format": "uri"
       }
     },
     "additionalProperties": false

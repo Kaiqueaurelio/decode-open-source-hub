@@ -1,4 +1,4 @@
-"""Tests for first-party Decode apps and launcher entry."""
+"""Tests for the Decode lineup: 16 suite apps plus the launcher entry."""
 import json
 import subprocess
 import sys
@@ -8,9 +8,15 @@ from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "software.json"
-EXPECTED_ORDER = ["decode-craft", "decode-craftx", "decode-clip", "decode-cad"]
-EXPECTED_NAMES = {"decode-craft": "DecodeCraft", "decode-craftx": "DecodeCraftX", "decode-clip": "DecodeClip", "decode-cad": "Decode CAD"}
-SLUG_TO_APP_DIR = {"decode-craft": "decode-craft", "decode-craftx": "decode-craftx", "decode-clip": "decode-clip"}
+EXPECTED_ORDER = [
+    "decode-photo", "decode-vector", "decode-film", "decode-light",
+    "decode-pdf", "decode-effect", "decode-design", "decode-fig",
+    "decode-sound", "decode-word", "decode-deck", "decode-cad",
+    "decode-grid", "decode-craft", "decode-craftx", "decode-clip",
+    "decode-launcher",
+]
+WITH_INSTALLERS = set(EXPECTED_ORDER[:13]) | {"decode-launcher"}
+
 
 class CatalogTests(unittest.TestCase):
     @classmethod
@@ -18,51 +24,56 @@ class CatalogTests(unittest.TestCase):
         cls.items = json.loads(DATA.read_text(encoding="utf-8"))
         cls.by_slug = {item["slug"]: item for item in cls.items}
 
-    def test_contains_only_first_party_apps_and_one_launcher(self):
-        self.assertEqual(len(self.items), 5)
-        self.assertEqual([item["slug"] for item in self.items], ["decode-craft", "decode-craftx", "decode-clip", "decode-launcher", "decode-cad"])
+    def test_lineup_order_and_numbers(self):
+        self.assertEqual(len(self.items), 17)
+        self.assertEqual([item["slug"] for item in self.items], EXPECTED_ORDER)
+        self.assertEqual([item["number"] for item in self.items],
+                         [f"{i:02d}" for i in range(1, 18)])
         apps = [item for item in self.items if item["kind"] == "Aplicativo Decode"]
-        self.assertEqual({item["slug"] for item in apps}, set(EXPECTED_ORDER))
-        self.assertEqual({item["slug"]: item["name"] for item in apps}, EXPECTED_NAMES)
-        first_party_names = EXPECTED_NAMES
-        for item in apps:
-            self.assertIn(first_party_names[item["slug"]], item["tags"])
+        self.assertEqual(len(apps), 16)
         self.assertEqual(self.by_slug["decode-launcher"]["kind"], "Launcher")
-        self.assertEqual(self.by_slug["decode-launcher"]["name"], "Decode Launcher")
-        self.assertIn("Decode Launcher", self.by_slug["decode-launcher"]["tags"])
 
     def test_slugs_and_names_are_unique(self):
         self.assertEqual(len({item["slug"] for item in self.items}), len(self.items))
         self.assertEqual(len({item["name"].casefold() for item in self.items}), len(self.items))
 
-    def test_official_app_source_links(self):
-        for slug in EXPECTED_ORDER:
-            item = self.by_slug[slug]
+    def test_source_links_point_to_real_code(self):
+        for item in self.items:
+            slug = item["slug"]
             with self.subTest(app=item["name"]):
                 if slug == "decode-cad":
-                    self.assertEqual(item["sourceUrl"], "https://github.com/Kaiqueaurelio/decodecad")
-                    self.assertEqual(item["licenseUrl"], "https://github.com/Kaiqueaurelio/decodecad")
-                    self.assertEqual(item["downloadUrl"], "https://github.com/Kaiqueaurelio/decodecad/releases")
-                    continue
-                app_dir = SLUG_TO_APP_DIR[slug]
-                self.assertEqual(item["sourceUrl"], f"https://github.com/Kaiqueaurelio/decode-open-source-hub/tree/main/apps/{app_dir}")
-                expected_lic = f"https://github.com/Kaiqueaurelio/decode-open-source-hub/blob/main/apps/{app_dir}/LICENSE" if slug == "decode-clip" else f"https://github.com/Kaiqueaurelio/decode-open-source-hub/blob/main/apps/{app_dir}/LICENSE-MIT"
-                self.assertEqual(item["licenseUrl"], expected_lic)
-                self.assertIn(item["websiteUrl"], ["https://decode-open-source-hub.vercel.app", "https://decode-open-source-hub-catalog.vercel.app"])
-                self.assertEqual(item["downloadUrl"], "https://github.com/Kaiqueaurelio/decode-open-source-hub/releases")
-                self.assertIn(item["license"], ("MIT OR Apache-2.0", "GPL-3.0"))
+                    self.assertEqual(item["sourceUrl"],
+                                     "https://github.com/Kaiqueaurelio/decodecad")
+                elif slug == "decode-launcher":
+                    self.assertTrue(item["sourceUrl"].endswith("/tree/main/launcher"))
+                else:
+                    self.assertTrue(
+                        item["sourceUrl"].endswith(f"/tree/main/apps/{slug}"))
+                    self.assertTrue((ROOT / "apps" / slug).is_dir())
 
-    def test_launcher_links_and_disclosure(self):
-        item = self.by_slug["decode-launcher"]
-        self.assertEqual(item["sourceUrl"], "https://github.com/Kaiqueaurelio/decode-open-source-hub/tree/main/launcher")
-        self.assertEqual(item["downloadUrl"], "https://github.com/Kaiqueaurelio/decode-open-source-hub/releases")
-        self.assertEqual(item["licenseUrl"], "https://github.com/Kaiqueaurelio/decode-open-source-hub/blob/main/launcher/LICENSE-MIT")
-        self.assertEqual(item["license"], "MIT OR Apache-2.0")
-        self.assertIn("early alpha", item["description"])
-        for key in ("licenseUrl","websiteUrl","sourceUrl","downloadUrl"):
-            parsed = urlparse(item[key])
-            self.assertEqual(parsed.scheme, "https")
-            self.assertTrue(parsed.netloc)
+    def test_installers_match_build_workflow(self):
+        for item in self.items:
+            with self.subTest(app=item["name"]):
+                self.assertEqual(bool(item["installers"]),
+                                 item["slug"] in WITH_INSTALLERS)
+                if item["installers"]:
+                    self.assertTrue(item["downloadUrl"].endswith("/releases/latest"))
+
+    def test_licenses_are_real(self):
+        self.assertEqual(self.by_slug["decode-clip"]["license"], "AGPL-3.0")
+        self.assertTrue(self.by_slug["decode-clip"]["licenseUrl"].endswith(
+            "/apps/decode-clip/LICENSE"))
+        # DecodeCraftX has no LICENSE file yet; do not link to a missing one.
+        self.assertEqual(self.by_slug["decode-craftx"]["license"], "Ver repositório")
+        self.assertTrue(self.by_slug["decode-craftx"]["licenseUrl"].endswith(
+            "/apps/decode-craftx/README.md"))
+
+    def test_assets_exist(self):
+        for item in self.items:
+            with self.subTest(app=item["name"]):
+                self.assertTrue((ROOT / item["icon"]).is_file(), item["icon"])
+                if item["hero"]:
+                    self.assertTrue((ROOT / item["hero"]).is_file(), item["hero"])
 
     def test_stage_platforms_and_tags(self):
         for item in self.items:
@@ -70,32 +81,46 @@ class CatalogTests(unittest.TestCase):
                 self.assertTrue(item["stage"].strip())
                 self.assertTrue(item["platforms"])
                 self.assertEqual(len(item["platforms"]), len(set(item["platforms"])))
-                self.assertTrue(all(isinstance(tag, str) and tag.strip() for tag in item["tags"]))
+                self.assertTrue(all(isinstance(tag, str) and tag.strip()
+                                    for tag in item["tags"]))
 
-    def test_launcher_style_ui_controls_are_present(self):
+    def test_launcher_links_and_disclosure(self):
+        item = self.by_slug["decode-launcher"]
+        self.assertEqual(item["license"], "MIT OR Apache-2.0")
+        self.assertIn("early alpha", item["description"])
+        for key in ("licenseUrl", "websiteUrl", "sourceUrl", "downloadUrl"):
+            parsed = urlparse(item[key])
+            self.assertEqual(parsed.scheme, "https")
+            self.assertTrue(parsed.netloc)
+
+    def test_page_structure_and_controls(self):
         page = (ROOT / "index.html").read_text(encoding="utf-8")
         script = (ROOT / "app.js").read_text(encoding="utf-8")
         stylesheet = (ROOT / "styles.css").read_text(encoding="utf-8")
-        self.assertIn('id="view-grid"', page)
-        self.assertIn('id="view-table"', page)
-        self.assertIn('id="status-tabs"', page)
-        self.assertIn('id="reload-catalog"', page)
-        self.assertIn('og:title" content="Decode Launcher — Open Source App Suite"', page)
+        for marker in ('id="view-grid"', 'id="view-table"', 'id="status-tabs"',
+                       'id="reload-catalog"', 'id="software-grid"',
+                       "Dezesseis apps.", "02 / A linha", "03 / Princípios",
+                       'og:title" content="Decode Launcher — Open Source App Suite"'):
+            self.assertIn(marker, page)
+        self.assertNotIn('class="software-grid id=', page)
+        # Static fallback cards cover the whole lineup without JavaScript.
+        self.assertEqual(page.count('class="software-card app-'), 17)
         self.assertIn("function setView(", script)
         self.assertIn("function renderStatusTabs(", script)
         self.assertIn("assets/app-icons/", script)
         self.assertIn(".software-grid.table-view", stylesheet)
         self.assertIn(".status-tab", stylesheet)
 
-    def test_root_readme_documents_imported_launcher_source(self):
+    def test_root_readme_documents_lineup_and_launcher(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertIn("Dezesseis apps. Uma suíte.", readme)
         self.assertIn("launcher/", readme)
         self.assertIn("cargo test --workspace --locked", readme)
-        self.assertNotIn("o código do launcher nativo ainda não foi importado", readme.lower())
+        self.assertNotIn("release-package.tar.gz", readme)
 
     def test_catalog_has_offline_cache_fallback(self):
         script = (ROOT / "app.js").read_text(encoding="utf-8")
-        self.assertIn('decode-catalog-cache', script)
+        self.assertIn("decode-catalog-cache", script)
         self.assertIn('cache: "no-cache"', script)
         self.assertIn("Sem conexão: exibindo o último catálogo salvo.", script)
         self.assertIn("Catálogo indisponível", script)
@@ -106,6 +131,7 @@ class CatalogTests(unittest.TestCase):
             cwd=ROOT, capture_output=True, text=True, check=False,
         )
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
 
 if __name__ == "__main__":
     unittest.main()

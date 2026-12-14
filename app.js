@@ -5,8 +5,8 @@
   var selectedCategory = "";
   var selectedStatus = "all";
   var selectedView = "grid";
-  var visibleCount = 14;
-  var pageSize = 14;
+  var visibleCount = 100;
+  var pageSize = 100;
 
   var searchInput = document.getElementById("search-input");
   var filterSearchInput = document.getElementById("filter-search-input");
@@ -25,245 +25,39 @@
   var themeToggle = document.getElementById("theme-toggle");
 
   var appMetadata = {
-    photocraft: {
-      number: "01",
-      role: "Edição de imagens",
-      cleanName: "Photo",
-      version: "v0.16.0",
-      accent: "#3b82f6",
-      iconBg: "#0f2042",
-      icon: "photocraft.png",
-      upstream: "DecodePhoto",
-      appClass: "app-photocraft",
-      cmd: "cd apps/decode-photo && cargo run --release"
-    },
-    vectorcraft: {
-      number: "02",
-      role: "Ilustração vetorial",
-      cleanName: "Vector",
-      version: "v0.17.0",
-      accent: "#ff6b4a",
-      iconBg: "#3d1e15",
-      icon: "vectorcraft.png",
-      upstream: "DecodeVector",
-      appClass: "app-vectorcraft",
-      cmd: "cd apps/decode-vector && cargo run --release"
-    },
-    filmcraft: {
-      number: "03",
-      role: "Edição de vídeo, cor e som",
-      cleanName: "Film",
-      version: "v0.13.0",
-      accent: "#a855f7",
-      iconBg: "#2d1645",
-      icon: "filmcraft.png",
-      upstream: "DecodeFilm",
-      appClass: "app-filmcraft",
-      cmd: "cd apps/decode-film && cargo run --release"
-    },
-    lightcraft: {
-      number: "04",
-      role: "Biblioteca de fotos e revelação RAW",
-      cleanName: "Light",
-      version: "v0.14.0",
-      accent: "#f59e0b",
-      iconBg: "#382305",
-      icon: "lightcraft.png",
-      upstream: "DecodeLight",
-      appClass: "app-lightcraft",
-      cmd: "cd apps/decode-light && cargo run --release"
-    },
-    pdfcraft: {
-      number: "05",
-      role: "Leitura, organização e proteção de PDFs",
-      cleanName: "Pdf",
-      version: "v0.14.0",
-      accent: "#00d2ff",
-      iconBg: "#062b36",
-      icon: "pdfcraft.png",
-      upstream: "DecodePdf",
-      appClass: "app-pdfcraft",
-      cmd: "cd apps/decode-pdf && cargo run --release"
-    },
-    effectcraft: {
-      number: "06",
-      role: "Motion graphics e efeitos visuais",
-      cleanName: "Effect",
-      version: "v0.17.0",
-      accent: "#ff3b88",
-      iconBg: "#3b0c1e",
-      icon: "effectcraft.png",
-      upstream: "DecodeEffect",
-      appClass: "app-effectcraft",
-      cmd: "cd apps/decode-effect && cargo run --release"
-    },
-    designcraft: {
-      number: "07",
-      role: "Diagramação e publicação",
-      cleanName: "Design",
-      version: "v0.15.0",
-      accent: "#8b5cf6",
-      iconBg: "#231545",
-      icon: "designcraft.png",
-      upstream: "DecodeDesign",
-      appClass: "app-designcraft",
-      cmd: "cd apps/decode-design && cargo run --release"
-    },
-    figcraft: {
-      number: "08",
-      role: "Design de interfaces e prototipagem",
-      cleanName: "Fig",
-      version: "v0.11.2",
-      accent: "#00e599",
-      iconBg: "#053322",
-      icon: "figcraft.png",
-      upstream: "DecodeFig",
-      appClass: "app-figcraft",
-      cmd: "cd apps/decode-fig && cargo run --release"
-    },
-    wordcraft: {
-      number: "09",
-      role: "Escrita e design de documentos",
-      cleanName: "Word",
-      version: "v0.11.0",
-      accent: "#60a5fa",
-      iconBg: "#112242",
-      icon: "wordcraft.png",
-      upstream: "DecodeWord",
-      releaseName: "decode-word",
-      appClass: "app-wordcraft",
-      cmd: "cd apps/decode-word && cargo run --release"
-    },
-    soundcraft: {
-      number: "10",
-      role: "Gravação, edição e mixagem de áudio",
-      cleanName: "Sound",
-      version: "v0.13.1",
-      accent: "#38bdf8",
-      iconBg: "#082838",
-      icon: "soundcraft.png",
-      upstream: "DecodeSound",
-      appClass: "app-soundcraft",
-      cmd: "cd apps/decode-sound && cargo run --release"
-    },
-    deckcraft: {
-      number: "11",
-      role: "Apresentações e slides dinâmicos",
-      cleanName: "Deck",
-      version: "v0.12.0",
-      accent: "#f43f5e",
-      iconBg: "#380d17",
-      icon: "deckcraft.png",
-      upstream: "DecodeDeck",
-      appClass: "app-deckcraft",
-      cmd: "cd apps/decode-deck && cargo run --release"
-    },
-    cadcraft: {
-      number: "12",
-      role: "CAD e desenho técnico 2D/3D",
-      cleanName: "CAD",
-      version: "v0.10.0",
-      accent: "#14b8a6",
-      iconBg: "#092e29",
-      icon: "cadcraft.png",
-      upstream: "DecodeCAD",
-      appClass: "app-cadcraft",
-      cmd: "git clone https://github.com/Kaiqueaurelio/decodecad.git && cd decodecad && cargo run --release -p cadcraft"
-    },
-    gridcraft: {
-      number: "13",
-      role: "Planilhas e dados",
-      cleanName: "Grid",
-      version: "v0.12.1",
-      accent: "#22c55e",
-      iconBg: "#093315",
-      icon: "gridcraft.png",
-      upstream: "DecodeGrid",
-      appClass: "app-gridcraft",
-      cmd: "cd apps/decode-grid && cargo run --release"
-    },
-    "decode-craft": {
-      number: "14",
-      role: "Estúdio de IA generativa e 3D",
-      cleanName: "Craft",
-      version: "v0.8.3",
-      accent: "#a855f7",
-      iconBg: "#2e1065",
-      icon: "decode-craft.png",
-      upstream: "DecodeCraft",
-      appClass: "app-decode-craft",
-      cmd: "cd apps/decode-craft && cargo run --release"
-    },
-    "decode-craftx": {
-      number: "15",
-      role: "Plataforma multimodal e IA criativa",
-      cleanName: "CraftX",
-      version: "v0.8.3",
-      accent: "#ec4899",
-      iconBg: "#500724",
-      icon: "decode-craftx.png",
-      upstream: "DecodeCraftX",
-      appClass: "app-decode-craftx",
-      cmd: "cd apps/decode-craftx && cargo run --release"
-    },
-    "decode-launcher": {
-      number: "16",
-      role: "Instalador e atualizador da suíte",
-      cleanName: "Launcher",
-      version: "v0.8.3",
-      accent: "#fbbf24",
-      iconBg: "#382905",
-      icon: "decode-launcher.png",
-      upstream: "Decode Launcher",
-      appClass: "app-decode-launcher",
-      cmd: "cd launcher && cargo run --release -p decode-launcher"
-    },
-    'decode-clip': {
-      number: '17',
-      role: 'Geração e edição de clipes virais com IA',
-      cleanName: 'Clip',
-      version: 'v1.0.0',
-      accent: '#06b6d4',
-      iconBg: '#083344',
-      icon: 'decode-clip.png',
-      upstream: 'DecodeClip',
-      appClass: 'app-decode-clip',
-      cmd: 'cd apps/decode-clip && ./start.sh'
-    },
-
+    "decode-photo": { number: "01", role: "Editor de imagens", cleanName: "Photo", accent: "#3b82f6", iconBg: "#0f2042", icon: "decode-photo.png", appClass: "app-decode-photo", cmd: "cd apps/decode-photo && cargo run --release" },
+    "decode-vector": { number: "02", role: "Ilustração vetorial", cleanName: "Vector", accent: "#ff6b4a", iconBg: "#3d1e15", icon: "decode-vector.png", appClass: "app-decode-vector", cmd: "cd apps/decode-vector && cargo run --release" },
+    "decode-film": { number: "03", role: "Editor de vídeo", cleanName: "Film", accent: "#a855f7", iconBg: "#2d1645", icon: "decode-film.png", appClass: "app-decode-film", cmd: "cd apps/decode-film && cargo run --release" },
+    "decode-light": { number: "04", role: "Biblioteca de fotos e RAW", cleanName: "Light", accent: "#f59e0b", iconBg: "#382305", icon: "decode-light.png", appClass: "app-decode-light", cmd: "cd apps/decode-light && cargo run --release" },
+    "decode-pdf": { number: "05", role: "Banco de trabalho PDF", cleanName: "PDF", accent: "#00d2ff", iconBg: "#062b36", icon: "decode-pdf.png", appClass: "app-decode-pdf", cmd: "cd apps/decode-pdf && cargo run --release" },
+    "decode-effect": { number: "06", role: "Motion graphics e VFX", cleanName: "Effect", accent: "#ff3b88", iconBg: "#3b0c1e", icon: "decode-effect.png", appClass: "app-decode-effect", cmd: "cd apps/decode-effect && cargo run --release" },
+    "decode-design": { number: "07", role: "Diagramação e publicação", cleanName: "Design", accent: "#8b5cf6", iconBg: "#231545", icon: "decode-design.png", appClass: "app-decode-design", cmd: "cd apps/decode-design && cargo run --release" },
+    "decode-fig": { number: "08", role: "Design de interfaces", cleanName: "Fig", accent: "#00e599", iconBg: "#053322", icon: "decode-fig.png", appClass: "app-decode-fig", cmd: "cd apps/decode-fig && cargo run --release" },
+    "decode-sound": { number: "09", role: "Estação de áudio digital", cleanName: "Sound", accent: "#38bdf8", iconBg: "#082838", icon: "decode-sound.png", appClass: "app-decode-sound", cmd: "cd apps/decode-sound && cargo run --release" },
+    "decode-word": { number: "10", role: "Processador de texto", cleanName: "Word", accent: "#60a5fa", iconBg: "#112242", icon: "decode-word.png", appClass: "app-decode-word", cmd: "cd apps/decode-word && cargo run --release" },
+    "decode-deck": { number: "11", role: "Apresentações", cleanName: "Deck", accent: "#f43f5e", iconBg: "#380d17", icon: "decode-deck.png", appClass: "app-decode-deck", cmd: "cd apps/decode-deck && cargo run --release" },
+    "decode-cad": { number: "12", role: "CAD e desenho técnico", cleanName: "CAD", accent: "#14b8a6", iconBg: "#092e29", icon: "decode-cad.png", appClass: "app-decode-cad", cmd: "git clone https://github.com/Kaiqueaurelio/decodecad.git && cd decodecad && cargo run --release" },
+    "decode-grid": { number: "13", role: "Planilhas e dados", cleanName: "Grid", accent: "#22c55e", iconBg: "#093315", icon: "decode-grid.png", appClass: "app-decode-grid", cmd: "cd apps/decode-grid && cargo run --release" },
+    "decode-craft": { number: "14", role: "Estúdio de IA generativa", cleanName: "Craft", accent: "#a855f7", iconBg: "#2e1065", icon: "decode-craft.png", appClass: "app-decode-craft", cmd: "cd apps/decode-craft && cargo run --release" },
+    "decode-craftx": { number: "15", role: "Plataforma multimodal de IA", cleanName: "CraftX", accent: "#ec4899", iconBg: "#500724", icon: "decode-craftx.png", appClass: "app-decode-craftx", cmd: "cd apps/decode-craftx && cargo run --release" },
+    "decode-clip": { number: "16", role: "Vídeo e IA", cleanName: "Clip", accent: "#06b6d4", iconBg: "#083344", icon: "decode-clip.png", appClass: "app-decode-clip", cmd: "cd apps/decode-clip && ./start.sh" },
+    "decode-launcher": { number: "17", role: "Instalador e atualizador da suíte", cleanName: "Launcher", accent: "#fbbf24", iconBg: "#382905", icon: "decode-launcher.png", appClass: "app-decode-launcher", cmd: "cd launcher && cargo run --release -p decode-launcher" }
   };
 
-  appMetadata["decode-photo"] = appMetadata.photocraft;
   appMetadata["decode-vector"] = appMetadata.vectorcraft;
-  appMetadata["decode-film"] = appMetadata.filmcraft;
   appMetadata["decode-light"] = appMetadata.lightcraft;
-  appMetadata["decode-design"] = appMetadata.designcraft;
   appMetadata["decode-pdf"] = appMetadata.pdfcraft;
-  appMetadata["decode-effect"] = appMetadata.effectcraft;
   appMetadata["decode-word"] = appMetadata.wordcraft;
-  appMetadata["decode-deck"] = appMetadata.deckcraft;
   appMetadata["decode-grid"] = appMetadata.gridcraft;
-  appMetadata["decode-cad"] = appMetadata.cadcraft;
   appMetadata["decode-sound"] = appMetadata.soundcraft;
-  appMetadata["decode-fig"] = appMetadata.figcraft;
 
   var appColors = {
-    photocraft: "#2f7bf5",
-    vectorcraft: "#e8573f",
-    filmcraft: "#8b5cf6",
-    lightcraft: "#f2a516",
-    pdfcraft: "#12a58a",
-    effectcraft: "#e0368f",
-    designcraft: "#7bb51c",
-    figcraft: "#02da96",
-    wordcraft: "#4c6ef5",
-    soundcraft: "#14a9c4",
-    deckcraft: "#f26b1d",
-    cadcraft: "#14a3c7",
-    gridcraft: "#1f9d55",
-    "decode-craft": "#a855f7",
-    "decode-craftx": "#ec4899",
-    "decode-launcher": "#2d81ff"
+    "decode-photo": "#2f7bf5", "decode-vector": "#e8573f", "decode-film": "#8b5cf6",
+    "decode-light": "#f2a516", "decode-pdf": "#12a58a", "decode-effect": "#e0368f",
+    "decode-design": "#7bb51c", "decode-fig": "#02da96", "decode-sound": "#14a9c4",
+    "decode-word": "#4c6ef5", "decode-deck": "#f26b1d", "decode-cad": "#14a3c7",
+    "decode-grid": "#1f9d55", "decode-craft": "#a855f7", "decode-craftx": "#ec4899",
+    "decode-clip": "#06b6d4", "decode-launcher": "#2d81ff"
   };
 
   function escapeHtml(value) {
@@ -370,8 +164,11 @@
       };
     }
 
+    if (!item.installers) {
+      return { label: "Ver código-fonte", url: item.sourceUrl || BASE, version: "latest" };
+    }
     return {
-      label: "Ver downloads disponíveis",
+      label: "Ver instaladores",
       url: item.downloadUrl || BASE,
       version: "latest"
     };
@@ -388,14 +185,13 @@
     });
     platforms.sort(function (a, b) { return a.localeCompare(b, "pt-BR"); });
     var old = platformFilter.value;
-    var defaultSelection = detectedOs === "windows" ? "Windows" : (detectedOs === "macos" ? "macOS" : "Linux");
     var html = '<option value="">Todas as plataformas</option>' + platforms.map(function (platform) {
       var isDetected = (platform.toLowerCase() === detectedOs);
       var label = platform + (isDetected ? " (Seu Sistema)" : "");
       return '<option value="' + escapeHtml(platform) + '">' + escapeHtml(label) + '</option>';
     }).join("");
     platformFilter.innerHTML = html;
-    platformFilter.value = old || defaultSelection || "";
+    platformFilter.value = old || "";
   }
 
   function normalizeText(str) {
@@ -491,12 +287,14 @@
       scored.push({ item: item, score: score });
     });
 
-    var sort = sortFilter ? sortFilter.value : "featured";
+    var sort = sortFilter ? sortFilter.value : "lineup";
     scored.sort(function (a, b) {
-      if (terms.length > 0 && sort === "featured") {
+      if (terms.length > 0 && (sort === "featured" || sort === "lineup")) {
         return b.score - a.score;
       }
+      if (sort === "lineup") return allSoftware.indexOf(a.item) - allSoftware.indexOf(b.item);
       if (sort === "name") return a.item.name.localeCompare(b.item.name, "pt-BR");
+      if (sort === "name-desc") return b.item.name.localeCompare(a.item.name, "pt-BR");
       if (sort === "category") {
         var cat = a.item.category.localeCompare(b.item.category, "pt-BR");
         return cat || a.item.name.localeCompare(b.item.name, "pt-BR");
@@ -520,12 +318,14 @@
     }).join("");
   }
 
-  function getHeroImg(slug) {
-    return "assets/apps/" + slug + "/hero.webp";
+  function getHeroImg(item) {
+    return item && item.hero ? item.hero : "";
   }
 
-  function getIconImg(slug) {
-    return "assets/apps/" + slug + "/icon.webp";
+  function getIconImg(item) {
+    if (item && item.icon) return item.icon;
+    var meta = item ? appMetadata[item.slug] : null;
+    return "assets/app-icons/" + ((meta && meta.icon) || ((item && item.slug) + ".png"));
   }
 
   function getLegacyIcon(slug) {
@@ -535,59 +335,44 @@
 
   function cardMarkup(item, index) {
     var meta = appMetadata[item.slug] || {
-      number: String(index + 1).padStart(2, "0"),
+      number: item.number || String(index + 1).padStart(2, "0"),
       role: item.category,
       cleanName: item.name.replace(/^Decode\s*/, ""),
-      version: "v0.8.3",
       accent: "#2d81ff",
       iconBg: "#112242",
       icon: item.slug + ".png",
-      upstream: item.name,
       appClass: "app-" + item.slug,
       cmd: "cargo run --release"
     };
-
-    var iconSrc = "assets/app-icons/" + (meta.icon || (item.slug + ".png"));
-    var heroSrc = getHeroImg(item.slug);
-    var legacySrc = getLegacyIcon(item.slug);
-
-    var currentOs = getActiveOs();
-    var asset = chooseAsset(item, currentOs);
-
-    var cleanName = meta.cleanName || item.name.replace(/^Decode\s*/, "");
+    var iconSrc = getIconImg(item);
+    var heroSrc = getHeroImg(item);
     var accentColor = meta.accent || "#2d81ff";
-    var versionText = meta.version || asset.version || "v0.8.3";
-    var taglineText = meta.role || item.tagline || "";
-
     var searchTerms = getSearchTerms();
-    return '<div class="software-card ' + meta.appClass + '" id="card-' + item.slug + '" data-slug="' + item.slug + '">'
-      + '<span aria-hidden="true" class="card-hover-accent" style="background:' + accentColor + ';"></span>'
-      + '<div class="card-header-bar">'
-      + '  <span class="card-version-badge" style="color:' + accentColor + ';">' + escapeHtml(versionText) + '</span>'
-      + '  <a class="card-github-link" href="' + escapeHtml(item.sourceUrl) + '" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>'
-      + '</div>'
+    var media = heroSrc
+      ? '<img class="card-hero-img" src="' + escapeHtml(heroSrc) + '" alt="Tela do ' + escapeHtml(item.name) + '" loading="lazy">'
+      : '<span class="card-hero-fallback" style="background:' + (meta.iconBg || "#112242") + ';"><img class="card-hero-icon" src="' + escapeHtml(iconSrc) + '" alt="" loading="lazy"></span>';
+    var availability = item.installers ? "Instaladores prontos" : "Código-fonte";
+    return '<article class="software-card ' + meta.appClass + '" id="card-' + item.slug + '" data-slug="' + item.slug + '">'
+      + '<div class="card-eyebrow"><span class="card-number" style="background:' + accentColor + ';">' + escapeHtml(meta.number) + '</span>'
+      + '<span class="card-category">' + escapeHtml(item.category || meta.role) + '</span>'
+      + '<a class="card-github-link" href="' + escapeHtml(item.sourceUrl) + '" target="_blank" rel="noopener noreferrer">GITHUB ↗</a></div>'
+      + '<button type="button" class="card-media" data-open-modal="' + item.slug + '" aria-label="Explorar ' + escapeHtml(item.name) + '">' + media + '</button>'
       + '<div class="card-main-content">'
       + '  <div class="card-icon-box" style="background:' + (meta.iconBg || "rgba(255,255,255,0.06)") + '; border-color:' + accentColor + '33;">'
-      + '    <img class="card-app-icon-img" src="' + iconSrc + '" alt="' + escapeHtml(item.name) + '" loading="lazy" onerror="this.src=\'' + legacySrc + '\'">'
+      + '    <img class="card-app-icon-img" src="' + escapeHtml(iconSrc) + '" alt="" loading="lazy">'
       + '  </div>'
       + '  <div class="card-title-group">'
-      + '    <h3 class="card-title">'
-      + '      <span class="brand-prefix">Decode</span><span class="craft-suffix" style="color:' + accentColor + ';">' + highlightMatches(cleanName, searchTerms) + '</span>'
-      + '    </h3>'
-      + '    <p class="card-tagline">' + highlightMatches(taglineText, searchTerms) + '</p>'
+      + '    <h3 class="card-title"><span class="brand-prefix">Decode</span><span class="craft-suffix" style="color:' + accentColor + ';">' + highlightMatches(meta.cleanName, searchTerms) + '</span></h3>'
+      + '    <p class="card-tagline">' + highlightMatches(item.tagline || "", searchTerms) + '</p>'
       + '  </div>'
       + '</div>'
-      + '<p class="card-description">' + highlightMatches(item.description || item.tagline || "", searchTerms) + '</p>'
-      + '<p class="card-last-updated">Última atualização: 27 de out. de 2026</p>'
+      + '<p class="card-meta-line"><span class="card-stage">' + escapeHtml(item.stage || "") + '</span>'
+      + '<span class="card-availability">' + availability + '</span>'
+      + (item.platforms || []).map(function (platform) { return '<span class="card-platform">' + escapeHtml(platform) + '</span>'; }).join("") + '</p>'
       + '<div class="card-action-bar">'
-      + '  <a class="card-btn-download" href="' + escapeHtml(asset.url) + '" target="_blank" rel="noopener noreferrer">'
-      + '    <span>ABRIR / BAIXAR</span>'
-      + '  </a>'
-      + '  <button type="button" class="card-explore-trigger" data-open-modal="' + item.slug + '" title="Mais opções para ' + escapeHtml(item.name) + '">'
-      + '    <span>···</span>'
-      + '  </button>'
+      + '  <button type="button" class="card-btn-explore" data-open-modal="' + item.slug + '">Explorar ' + escapeHtml(item.name) + ' →</button>'
       + '</div>'
-      + '</div>';
+      + '</article>';
   }
 
   function rowMarkup(item) {
@@ -598,7 +383,7 @@
       appClass: "app-" + item.slug
     };
 
-    var iconSrc = getIconImg(item.slug);
+    var iconSrc = getIconImg(item);
     var legacySrc = getLegacyIcon(item.slug);
     var currentOs = getActiveOs();
     var asset = chooseAsset(item, currentOs);
@@ -626,7 +411,7 @@
     return '<div class="next-up-card">'
       + '<p class="hud-label text-faint">Em Breve</p>'
       + '<h3>Mais ferramentas <span>a caminho</span>.</h3>'
-      + '<p>Diga-nos o que reconstruir a seguir, teste compilações iniciais e acompanhe o desenvolvimento com a equipe Decode Analytics.</p>'
+      + '<p>Diga o que construir a seguir, teste as compilações iniciais e acompanhe o desenvolvimento no GitHub da Decode Analytics.</p>'
       + '<div class="mt-auto" style="margin-top:auto; padding-top:24px;">'
       + '  <a class="next-up-btn" href="https://github.com/Kaiqueaurelio/decode-open-source-hub" target="_blank" rel="noopener noreferrer">'
       + '    <svg aria-hidden="true" width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>'
@@ -653,8 +438,14 @@
     document.getElementById("modal-role").textContent = meta.number + " · " + meta.role + " · Suíte Decode";
     document.getElementById("modal-desc").textContent = item.description;
     document.getElementById("modal-cmd").textContent = meta.cmd;
-    document.getElementById("modal-hero-img").src = getHeroImg(slug);
-    document.getElementById("modal-icon-img").src = getIconImg(slug);
+    var heroImg = document.getElementById("modal-hero-img");
+    if (heroImg) {
+      var heroSrc = getHeroImg(item);
+      heroImg.src = heroSrc;
+      heroImg.alt = heroSrc ? "Tela do " + item.name : "";
+      heroImg.hidden = !heroSrc;
+    }
+    document.getElementById("modal-icon-img").src = getIconImg(item);
     document.getElementById("modal-github-link").href = item.sourceUrl;
     var currentOs = getActiveOs();
     var asset = chooseAsset(item, currentOs);
@@ -748,7 +539,7 @@
     if (searchInput) searchInput.value = "";
     if (filterSearchInput) filterSearchInput.value = "";
     if (platformFilter) platformFilter.value = "";
-    if (sortFilter) sortFilter.value = "featured";
+    if (sortFilter) sortFilter.value = "lineup";
     visibleCount = pageSize;
     renderCategories();
     renderStatusTabs();
@@ -889,6 +680,22 @@
       loadMoreBtn.addEventListener("click", function () {
         visibleCount += pageSize;
         render();
+      });
+    }
+
+    var settingsModal = document.getElementById("settings-modal");
+    var openSettings = document.getElementById("open-settings-modal");
+    if (openSettings && settingsModal) {
+      openSettings.addEventListener("click", function () {
+        settingsModal.style.display = "flex";
+        settingsModal.classList.add("active");
+      });
+      ["settings-close", "settings-done-btn"].forEach(function (id) {
+        var btn = document.getElementById(id);
+        if (btn) btn.addEventListener("click", function () {
+          settingsModal.style.display = "none";
+          settingsModal.classList.remove("active");
+        });
       });
     }
 
