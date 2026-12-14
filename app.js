@@ -41,7 +41,14 @@
     "decode-craft": { number: "14", role: "Estúdio de IA generativa", cleanName: "Craft", accent: "#a855f7", iconBg: "#2e1065", icon: "decode-craft.png", appClass: "app-decode-craft", cmd: "cd apps/decode-craft && cargo run --release" },
     "decode-craftx": { number: "15", role: "Plataforma multimodal de IA", cleanName: "CraftX", accent: "#ec4899", iconBg: "#500724", icon: "decode-craftx.png", appClass: "app-decode-craftx", cmd: "cd apps/decode-craftx && cargo run --release" },
     "decode-clip": { number: "16", role: "Vídeo e IA", cleanName: "Clip", accent: "#06b6d4", iconBg: "#083344", icon: "decode-clip.png", appClass: "app-decode-clip", cmd: "cd apps/decode-clip && ./start.sh" },
-    "decode-launcher": { number: "17", role: "Instalador e atualizador da suíte", cleanName: "Launcher", accent: "#fbbf24", iconBg: "#382905", icon: "decode-launcher.png", appClass: "app-decode-launcher", cmd: "cd launcher && cargo run --release -p decode-launcher" }
+    "decode-ani": { number: "17", role: "Animação 2D", cleanName: "Ani", accent: "#f97316", iconBg: "#431407", icon: "decode-ani.svg", appClass: "app-decode-ani", cmd: "git clone https://github.com/Kaiqueaurelio/decode-ani.git && cd decode-ani && cargo run --release" },
+    "decode-texture": { number: "18", role: "Pintura de textura 3D", cleanName: "Texture", accent: "#0ea5e9", iconBg: "#082f49", icon: "decode-texture.svg", appClass: "app-decode-texture", cmd: "git clone https://github.com/Kaiqueaurelio/decode-texture.git && cd decode-texture && cargo run --release" },
+    "decode-material": { number: "19", role: "Materiais procedurais", cleanName: "Material", accent: "#b45309", iconBg: "#451a03", icon: "decode-material.svg", appClass: "app-decode-material", cmd: "git clone https://github.com/Kaiqueaurelio/decode-material.git && cd decode-material && cargo run --release" },
+    "decode-anything": { number: "20", role: "Exploração e criação de software", cleanName: "Anything", accent: "#6366f1", iconBg: "#1e1b4b", icon: "decode-anything.svg", appClass: "app-decode-anything", cmd: "git clone https://github.com/Kaiqueaurelio/decode-anything.git && cd decode-anything && cargo run --release" },
+    "decode-loop": { number: "21", role: "Produção musical", cleanName: "Loop", accent: "#db2777", iconBg: "#500724", icon: "decode-loop.svg", appClass: "app-decode-loop", cmd: "git clone https://github.com/Kaiqueaurelio/decode-loop.git && cd decode-loop && cargo run --release" },
+    "decode-stencil": { number: "22", role: "Preparação de corte", cleanName: "Stencil", accent: "#65a30d", iconBg: "#1a2e05", icon: "decode-stencil.svg", appClass: "app-decode-stencil", cmd: "git clone https://github.com/Kaiqueaurelio/decode-stencil.git && cd decode-stencil && cargo run --release" },
+    "decode-font": { number: "23", role: "Gerenciador de fontes", cleanName: "Font", accent: "#94a3b8", iconBg: "#0f172a", icon: "decode-font.svg", appClass: "app-decode-font", cmd: "git clone https://github.com/Kaiqueaurelio/decode-font.git && cd decode-font && cargo run --release" },
+    "decode-launcher": { number: "24", role: "Instalador e atualizador da suíte", cleanName: "Launcher", accent: "#fbbf24", iconBg: "#382905", icon: "decode-launcher.png", appClass: "app-decode-launcher", cmd: "cd launcher && cargo run --release -p decode-launcher" }
   };
 
   appMetadata["decode-vector"] = appMetadata.vectorcraft;
@@ -57,7 +64,9 @@
     "decode-design": "#7bb51c", "decode-fig": "#02da96", "decode-sound": "#14a9c4",
     "decode-word": "#4c6ef5", "decode-deck": "#f26b1d", "decode-cad": "#14a3c7",
     "decode-grid": "#1f9d55", "decode-craft": "#a855f7", "decode-craftx": "#ec4899",
-    "decode-clip": "#06b6d4", "decode-launcher": "#2d81ff"
+    "decode-clip": "#06b6d4", "decode-ani": "#f97316", "decode-texture": "#0ea5e9",
+    "decode-material": "#b45309", "decode-anything": "#6366f1", "decode-loop": "#db2777",
+    "decode-stencil": "#65a30d", "decode-font": "#94a3b8", "decode-launcher": "#2d81ff"
   };
 
   function escapeHtml(value) {

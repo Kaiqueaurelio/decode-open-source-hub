@@ -1,4 +1,4 @@
-"""Tests for the Decode lineup: 16 suite apps plus the launcher entry."""
+"""Tests for the Decode lineup: 23 suite apps plus the launcher entry."""
 import json
 import subprocess
 import sys
@@ -13,7 +13,8 @@ EXPECTED_ORDER = [
     "decode-pdf", "decode-effect", "decode-design", "decode-fig",
     "decode-sound", "decode-word", "decode-deck", "decode-cad",
     "decode-grid", "decode-craft", "decode-craftx", "decode-clip",
-    "decode-launcher",
+    "decode-ani", "decode-texture", "decode-material", "decode-anything",
+    "decode-loop", "decode-stencil", "decode-font", "decode-launcher",
 ]
 WITH_INSTALLERS = set(EXPECTED_ORDER[:13]) | {"decode-launcher"}
 
@@ -25,12 +26,12 @@ class CatalogTests(unittest.TestCase):
         cls.by_slug = {item["slug"]: item for item in cls.items}
 
     def test_lineup_order_and_numbers(self):
-        self.assertEqual(len(self.items), 17)
+        self.assertEqual(len(self.items), 24)
         self.assertEqual([item["slug"] for item in self.items], EXPECTED_ORDER)
         self.assertEqual([item["number"] for item in self.items],
-                         [f"{i:02d}" for i in range(1, 18)])
+                         [f"{i:02d}" for i in range(1, 25)])
         apps = [item for item in self.items if item["kind"] == "Aplicativo Decode"]
-        self.assertEqual(len(apps), 16)
+        self.assertEqual(len(apps), 23)
         self.assertEqual(self.by_slug["decode-launcher"]["kind"], "Launcher")
 
     def test_slugs_and_names_are_unique(self):
@@ -44,6 +45,12 @@ class CatalogTests(unittest.TestCase):
                 if slug == "decode-cad":
                     self.assertEqual(item["sourceUrl"],
                                      "https://github.com/Kaiqueaurelio/decodecad")
+                elif slug in {"decode-ani", "decode-texture", "decode-material",
+                              "decode-anything", "decode-loop", "decode-stencil",
+                              "decode-font"}:
+                    self.assertTrue(item["sourceUrl"].startswith(
+                        "https://github.com/Kaiqueaurelio/"))
+                    self.assertFalse(item["installers"])
                 elif slug == "decode-launcher":
                     self.assertTrue(item["sourceUrl"].endswith("/tree/main/launcher"))
                 else:
@@ -99,12 +106,12 @@ class CatalogTests(unittest.TestCase):
         stylesheet = (ROOT / "styles.css").read_text(encoding="utf-8")
         for marker in ('id="view-grid"', 'id="view-table"', 'id="status-tabs"',
                        'id="reload-catalog"', 'id="software-grid"',
-                       "Dezesseis apps.", "02 / A linha", "03 / Princípios",
+                       "Vinte e três apps.", "02 / A linha", "03 / Princípios",
                        'og:title" content="Decode Launcher — Open Source App Suite"'):
             self.assertIn(marker, page)
         self.assertNotIn('class="software-grid id=', page)
         # Static fallback cards cover the whole lineup without JavaScript.
-        self.assertEqual(page.count('class="software-card app-'), 17)
+        self.assertEqual(page.count('class="software-card app-'), 24)
         self.assertIn("function setView(", script)
         self.assertIn("function renderStatusTabs(", script)
         self.assertIn("assets/app-icons/", script)
@@ -113,7 +120,7 @@ class CatalogTests(unittest.TestCase):
 
     def test_root_readme_documents_lineup_and_launcher(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        self.assertIn("Dezesseis apps. Uma suíte.", readme)
+        self.assertIn("Vinte e três apps. Uma suíte.", readme)
         self.assertIn("launcher/", readme)
         self.assertIn("cargo test --workspace --locked", readme)
         self.assertNotIn("release-package.tar.gz", readme)

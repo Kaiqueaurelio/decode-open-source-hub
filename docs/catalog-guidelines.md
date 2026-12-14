@@ -3,13 +3,15 @@
 ## Escopo
 
 O catálogo apresenta a linha completa da suíte Decode, na ordem numerada
-01–16, mais o **Decode Launcher** como utilitário recomendado:
+01–23, mais o **Decode Launcher** como utilitário recomendado:
 
 01 Decode Photo · 02 Decode Vector · 03 Decode Film · 04 Decode Light ·
 05 Decode PDF · 06 Decode Effect · 07 Decode Design · 08 Decode Fig ·
 09 Decode Sound · 10 Decode Word · 11 Decode Deck · 12 Decode CAD ·
 13 Decode Grid · 14 DecodeCraft · 15 DecodeCraftX · 16 DecodeClip ·
-17 Decode Launcher.
+17 Decode Ani · 18 Decode Texture · 19 Decode Material ·
+20 Decode Anything · 21 Decode Loop · 22 Decode Stencil · 23 Decode Font ·
+24 Decode Launcher.
 
 Cada aplicativo tem código-fonte neste monorepo em `apps/<slug>`, exceto o
 Decode CAD, cujo código canônico vive em `Kaiqueaurelio/decodecad` e é

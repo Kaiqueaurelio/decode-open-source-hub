@@ -1,9 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Decode catalog: 16 suite apps plus launcher utility",
+  "title": "Decode catalog: 23 suite apps plus launcher utility",
   "type": "array",
-  "minItems": 17,
-  "maxItems": 17,
+  "minItems": 24,
+  "maxItems": 24,
   "items": {
     "type": "object",
     "required": [
@@ -51,6 +51,13 @@
           "decode-craft",
           "decode-craftx",
           "decode-clip",
+          "decode-ani",
+          "decode-texture",
+          "decode-material",
+          "decode-anything",
+          "decode-loop",
+          "decode-stencil",
+          "decode-font",
           "decode-launcher"
         ]
       },
@@ -60,7 +67,7 @@
       },
       "icon": {
         "type": "string",
-        "pattern": "^assets/app-icons/decode-[a-z]+\\.png$"
+        "pattern": "^assets/app-icons/decode-[a-z]+\\.(png|svg)$"
       },
       "hero": {
         "type": "string"
@@ -98,6 +105,7 @@
       "license": {
         "enum": [
           "MIT OR Apache-2.0",
+          "Apache-2.0",
           "AGPL-3.0",
           "Ver repositório"
         ]
@@ -105,7 +113,7 @@
       "licenseUrl": {
         "type": "string",
         "format": "uri",
-        "pattern": "^https://github\\.com/Kaiqueaurelio/(decode-open-source-hub|decodecad)"
+        "pattern": "^https://github\\.com/Kaiqueaurelio/"
       },
       "websiteUrl": {
         "type": "string",
@@ -114,12 +122,12 @@
       "sourceUrl": {
         "type": "string",
         "format": "uri",
-        "pattern": "^https://github\\.com/Kaiqueaurelio/(decode-open-source-hub|decodecad)"
+        "pattern": "^https://github\\.com/Kaiqueaurelio/"
       },
       "downloadUrl": {
         "type": "string",
         "format": "uri",
-        "pattern": "^https://github\\.com/Kaiqueaurelio/(decode-open-source-hub|decodecad)"
+        "pattern": "^https://github\\.com/Kaiqueaurelio/"
       },
       "tags": {
         "type": "array",

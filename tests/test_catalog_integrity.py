@@ -19,7 +19,15 @@ class TestCatalogIntegrity(unittest.TestCase):
         """Garante que todos os links de código-fonte apontam exclusivamente para repositórios oficiais Decode."""
         allowed_prefixes = (
             "https://github.com/Kaiqueaurelio/decode-open-source-hub",
-            "https://github.com/Kaiqueaurelio/decodecad"
+            "https://github.com/Kaiqueaurelio/decodecad",
+            # Edições Decode em repositórios próprios (forks com atribuição):
+            "https://github.com/Kaiqueaurelio/decode-ani",
+            "https://github.com/Kaiqueaurelio/decode-texture",
+            "https://github.com/Kaiqueaurelio/decode-material",
+            "https://github.com/Kaiqueaurelio/decode-anything",
+            "https://github.com/Kaiqueaurelio/decode-loop",
+            "https://github.com/Kaiqueaurelio/decode-stencil",
+            "https://github.com/Kaiqueaurelio/decode-font",
         )
         for item in self.catalog:
             source_url = item.get("sourceUrl", "")

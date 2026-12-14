@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the Decode lineup: 16 suite apps plus the launcher utility."""
+"""Validate the Decode lineup: 23 suite apps plus the launcher utility."""
 import json
 import re
 import sys
@@ -19,10 +19,11 @@ EXPECTED_ORDER = [
     "decode-pdf", "decode-effect", "decode-design", "decode-fig",
     "decode-sound", "decode-word", "decode-deck", "decode-cad",
     "decode-grid", "decode-craft", "decode-craftx", "decode-clip",
-    "decode-launcher",
+    "decode-ani", "decode-texture", "decode-material", "decode-anything",
+    "decode-loop", "decode-stencil", "decode-font", "decode-launcher",
 ]
 # Apps compiled by .github/workflows/build-apps.yml (Linux + Windows packages
-# published on the hub releases). Craft/CraftX/Clip are source-only for now.
+# published on the hub releases). The rest are source-only for now.
 WITH_INSTALLERS = set(EXPECTED_ORDER[:13]) | {"decode-launcher"}
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 
@@ -77,7 +78,9 @@ def main():
             asset = item.get(asset_field) or ""
             if asset and not (ROOT / asset).is_file():
                 errors.append(f"{prefix}: {asset_field} não existe no repo: {asset}.")
-        if slug != "decode-launcher" and not (ROOT / "apps" / slug).is_dir():
+        external = {"decode-ani", "decode-texture", "decode-material",
+                    "decode-anything", "decode-loop", "decode-stencil", "decode-font"}
+        if slug not in external and slug != "decode-launcher" and not (ROOT / "apps" / slug).is_dir():
             errors.append(f"{prefix}: diretório apps/{slug} não existe.")
         for url_field in ("licenseUrl", "websiteUrl", "sourceUrl", "downloadUrl"):
             val = item.get(url_field)
@@ -93,7 +96,7 @@ def main():
         return 1
 
     print(f"Validação do catálogo Decode: OK — {len(items)} registros "
-          "(16 aplicativos + Decode Launcher).")
+          "(23 aplicativos + Decode Launcher).")
     return 0
 
 

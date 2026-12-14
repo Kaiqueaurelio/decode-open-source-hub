@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Rust](https://img.shields.io/badge/Rust-stable-orange.svg?logo=rust)](https://www.rust-lang.org/)
 
-## Dezesseis apps. Uma suíte.
+## Vinte e três apps. Uma suíte.
 
 Edição de imagens, ilustração vetorial, vídeo, fotografia e RAW, PDFs, motion graphics, diagramação, design de interfaces, áudio, processamento de texto, apresentações, CAD, planilhas e criação com IA. Aplicativos nativos e open source da **Decode Analytics**, construídos em Rust e gratuitos — edições mantidas neste monorepo a partir de código aberto, com licenças e atribuições preservadas em cada app.
 
@@ -46,7 +46,14 @@ Edição de imagens, ilustração vetorial, vídeo, fotografia e RAW, PDFs, moti
 | 14 | Estúdio de IA generativa | **DecodeCraft** | Estúdio de IA generativa para imagens, splats 3D e áudio em Rust. | Alpha inicial | Código-fonte | macOS · Windows · Linux | [apps/decode-craft](apps/decode-craft/) |
 | 15 | Plataforma multimodal de IA | **DecodeCraftX** | Plataforma multimodal de criação e IA generativa com Tauri e React. | Em desenvolvimento | Código-fonte | macOS · Windows · Linux · Web | [apps/decode-craftx](apps/decode-craftx/) |
 | 16 | Vídeo e IA | **DecodeClip** | Geração e edição inteligente de clipes e cortes virais com IA. | Disponível | Código-fonte | Linux · Windows · macOS · Docker | [apps/decode-clip](apps/decode-clip/) |
-| 17 | Launchers e utilitários | **Decode Launcher** | Instala todos os apps da suíte e mantém tudo atualizado. | Alpha inicial | Instaladores prontos | Windows · Linux · macOS | [launcher](launcher/) |
+| 17 | Animação 2D | **Decode Ani** | Animação vetorial 2D em Rust, quadro a quadro e com interpolação. | Alpha inicial | Código-fonte | Windows · Linux · macOS | [anicraft](https://github.com/Kaiqueaurelio/decode-ani) |
+| 18 | Pintura de textura 3D | **Decode Texture** | Pintura de texturas 3D com visão UV e camadas. | Em desenvolvimento | Código-fonte | Windows · Linux · macOS | [texturecraft](https://github.com/Kaiqueaurelio/decode-texture) |
+| 19 | Materiais procedurais | **Decode Material** | Materiais procedurais por nós, com prévia 3D ao vivo. | Em desenvolvimento | Código-fonte | Windows · Linux · macOS | [materialcraft](https://github.com/Kaiqueaurelio/decode-material) |
+| 20 | Exploração e criação de software | **Decode Anything** | Entenda como qualquer software funciona e crie a sua versão. | Alpha inicial | Código-fonte | Windows · Linux · macOS | [craft-anything](https://github.com/Kaiqueaurelio/decode-anything) |
+| 21 | Produção musical | **Decode Loop** | Estúdio de produção musical e criação de beats em Rust. | Em desenvolvimento | Código-fonte | Windows · Linux · macOS | [loopcraft](https://github.com/Kaiqueaurelio/decode-loop) |
+| 22 | Preparação de corte | **Decode Stencil** | Preparação de arquivos para corte — bem no início. | Alpha inicial | Código-fonte | Windows · Linux · macOS | [stencilcraft](https://github.com/Kaiqueaurelio/decode-stencil) |
+| 23 | Gerenciador de fontes | **Decode Font** | Gerenciador de fontes multiplataforma da suíte. | Alpha inicial | Código-fonte | Windows · Linux · macOS | [fontcraft](https://github.com/Kaiqueaurelio/decode-font) |
+| 24 | Launchers e utilitários | **Decode Launcher** | Instala todos os apps da suíte e mantém tudo atualizado. | Alpha inicial | Instaladores prontos | Windows · Linux · macOS | [launcher](launcher/) |
 
 Os 13 primeiros aplicativos são compilados para **Windows x64** (`.zip` portátil) e **Linux x86_64** (`.tar.gz` e `.AppImage`) e publicados nas [releases deste hub](https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/latest) — abra a release e escolha o arquivo do aplicativo e do sistema desejados. DecodeCraft, DecodeCraftX e DecodeClip são, por enquanto, somente código-fonte.
 
@@ -85,7 +92,7 @@ Abra http://localhost:8080. Use um servidor HTTP porque a interface carrega `dat
 
 - `index.html`, `styles.css`, `app.js` — catálogo web (hero, linha de apps, princípios e CTA).
 - `data/software.json` e `data/schema.json` — registros e esquema do catálogo.
-- `apps/decode-*` — código-fonte dos 16 aplicativos da suíte (um workspace por app).
+- `apps/decode-*` — código-fonte de 16 aplicativos da suíte neste monorepo; Ani, Texture, Material, Anything, Loop, Stencil e Font vivem em repositórios próprios na conta Kaiqueaurelio (decode-ani, decode-texture, decode-material, decode-anything, decode-loop, decode-stencil, decode-font), ainda somente código-fonte.
 - `launcher/` — código-fonte Rust do Decode Launcher (crates de catálogo/release, backend nativo, UI egui, shell desktop, WebAssembly e empacotamento).
 - `assets/app-icons/` e `assets/apps/` — ícones e telas dos aplicativos usados no catálogo.
 - `scripts/validate_catalog.py` — validação do catálogo; `scripts/update_static_cards.py` — regenera os cards estáticos do `index.html`.
@@ -127,4 +134,4 @@ Ao atualizar a suíte, mantenha `data/software.json`, `data/schema.json`, o vali
 
 ---
 
-**Decode Open Source Hub** — dezesseis aplicativos open source e o Decode Launcher, mantidos pela Decode Analytics. Código aberto · Grátis.
+**Decode Open Source Hub** — vinte e três aplicativos open source e o Decode Launcher, mantidos pela Decode Analytics. Código aberto · Grátis.
