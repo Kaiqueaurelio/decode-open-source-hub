@@ -24,7 +24,7 @@ EXPECTED_ORDER = [
 ]
 # Apps compiled by .github/workflows/build-apps.yml (Linux + Windows packages
 # published on the hub releases). The rest are source-only for now.
-WITH_INSTALLERS = set(EXPECTED_ORDER[:13]) | {"decode-launcher"}
+WITH_INSTALLERS = set(EXPECTED_ORDER[:13]) | {"decode-ani", "decode-texture", "decode-material", "decode-anything", "decode-loop", "decode-stencil", "decode-font"} | {"decode-launcher"}
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 
 

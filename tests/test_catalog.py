@@ -16,7 +16,7 @@ EXPECTED_ORDER = [
     "decode-ani", "decode-texture", "decode-material", "decode-anything",
     "decode-loop", "decode-stencil", "decode-font", "decode-launcher",
 ]
-WITH_INSTALLERS = set(EXPECTED_ORDER[:13]) | {"decode-launcher"}
+WITH_INSTALLERS = set(EXPECTED_ORDER[:13]) | {"decode-ani", "decode-texture", "decode-material", "decode-anything", "decode-loop", "decode-stencil", "decode-font"} | {"decode-launcher"}
 
 
 class CatalogTests(unittest.TestCase):
@@ -50,7 +50,7 @@ class CatalogTests(unittest.TestCase):
                               "decode-font"}:
                     self.assertTrue(item["sourceUrl"].startswith(
                         "https://github.com/Kaiqueaurelio/"))
-                    self.assertFalse(item["installers"])
+                    self.assertTrue(item["installers"])
                 elif slug == "decode-launcher":
                     self.assertTrue(item["sourceUrl"].endswith("/tree/main/launcher"))
                 else:

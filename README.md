@@ -92,7 +92,7 @@ Abra http://localhost:8080. Use um servidor HTTP porque a interface carrega `dat
 
 - `index.html`, `styles.css`, `app.js` — catálogo web (hero, linha de apps, princípios e CTA).
 - `data/software.json` e `data/schema.json` — registros e esquema do catálogo.
-- `apps/decode-*` — código-fonte de 16 aplicativos da suíte neste monorepo; Ani, Texture, Material, Anything, Loop, Stencil e Font vivem em repositórios próprios na conta Kaiqueaurelio (decode-ani, decode-texture, decode-material, decode-anything, decode-loop, decode-stencil, decode-font), ainda somente código-fonte.
+- `apps/decode-*` — código-fonte de 16 aplicativos da suíte neste monorepo; Ani, Texture, Material, Anything, Loop, Stencil e Font vivem em repositórios próprios na conta Kaiqueaurelio (decode-ani, decode-texture, decode-material, decode-anything, decode-loop, decode-stencil, decode-font), com pacotes portáteis para Linux, Windows e macOS nas releases de cada repositório.
 - `launcher/` — código-fonte Rust do Decode Launcher (crates de catálogo/release, backend nativo, UI egui, shell desktop, WebAssembly e empacotamento).
 - `assets/app-icons/` e `assets/apps/` — ícones e telas dos aplicativos usados no catálogo.
 - `scripts/validate_catalog.py` — validação do catálogo; `scripts/update_static_cards.py` — regenera os cards estáticos do `index.html`.
