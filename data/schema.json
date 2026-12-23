@@ -105,7 +105,6 @@
       "license": {
         "enum": [
           "MIT OR Apache-2.0",
-          "Apache-2.0",
           "AGPL-3.0",
           "Ver repositório"
         ]

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Decode Launcher">
+  <title>Decode Launcher — amostra de ícone flat (proposta, aguardando aprovação)</title>
+  <rect width="128" height="128" rx="28" fill="#22344a"/>
+  <!-- grade de apps + seta de lançamento -->
+  <rect x="28" y="28" width="32" height="32" rx="8" fill="#7d9bb3"/>
+  <rect x="68" y="28" width="32" height="32" rx="8" fill="#e8edf1"/>
+  <rect x="28" y="68" width="32" height="32" rx="8" fill="#e8edf1"/>
+  <rect x="68" y="68" width="32" height="32" rx="8" fill="#c9a86a"/>
+  <path d="M76 92 L92 76 M80 76 H92 V88" fill="none" stroke="#22344a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

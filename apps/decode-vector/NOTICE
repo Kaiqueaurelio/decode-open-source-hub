@@ -1,11 +1,15 @@
-VectorCraft
-Copyright (c) 2026 Decode Analytics Team and the VectorCraft contributors.
+Decode Vector — edição mantida pela Decode Analytics a partir do VectorCraft.
+Copyright (c) 2026 ArtCraft Team and the VectorCraft contributors (código original).
+Copyright (c) 2026 Decode Analytics (alterações e manutenção desta edição).
 Licensed under the MIT License or the Apache License, Version 2.0, at your option
 (LICENSE-MIT, LICENSE-APACHE).
 
-The Decode name, wordmark and logos in docs/brand/ are trademarks of the Decode Analytics Team. They are
-not open source and are not covered by the license above; their terms are in
-docs/brand/LICENSE-brand.txt.
+The Decode name, wordmark and logos in the decode-* files in docs/brand/ are
+trademarks of Decode Analytics. They are not open source and are not covered by
+the license above. Any artcraft-* files still present in docs/brand/ are marks
+of the ArtCraft Team, not of Decode Analytics; their terms are in
+docs/brand/LICENSE-brand.txt and they must not be used to identify this edition.
+Nothing in this edition suggests endorsement by the ArtCraft Team.
 
 Third-party material
 

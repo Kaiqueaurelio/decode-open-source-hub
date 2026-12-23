@@ -1,7 +1,7 @@
 > **Decode Launcher:** central oficial da suíte de aplicativos criativos Decode. Uma solução moderna em Rust para instalar, gerenciar e atualizar ferramentas de código aberto com alto desempenho, segurança e respeito à privacidade.
 
 <p align="center">
-  <a href="https://kaiqueaurelio.github.io/decode-open-source-hub/">
+  <a href="https://decode-open-source-hub.vercel.app/">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="docs/brand/decode-logo-white.svg">
       <img alt="Decode" src="docs/brand/decode-logo.svg" width="200">
@@ -16,9 +16,11 @@
 <h1 align="center">Decode Launcher</h1>
 
 <p align="center">
-  <b>Um único lugar para instalar, atualizar e abrir todos os aplicativos da Decode App Suite, construído em puro Rust.</b><br>
-  DecodePhoto, DecodeLight, DecodeFilm, DecodeDesign, DecodeVector, DecodePdf, DecodeEffect, DecodeWord,<br>
-  DecodeDeck, DecodeGrid, DecodeCAD, DecodeSound e DecodeFig: a versão ideal para seu computador, sempre atualizada.
+  <b>Um único lugar para instalar, atualizar e abrir os aplicativos da Decode App Suite, construído em puro Rust.</b><br>
+  Hoje o Launcher instala os 13 aplicativos originais: DecodePhoto, DecodeLight, DecodeFilm, DecodeDesign, DecodeVector, DecodePdf, DecodeEffect, DecodeWord,<br>
+  DecodeDeck, DecodeGrid, DecodeCAD, DecodeSound e DecodeFig. Os demais aplicativos do catálogo (23 no total) estão listados
+  abaixo com o estado real de cada um: pacotes nas releases dos próprios repositórios ou somente código-fonte,
+  ainda sem instalação pelo Launcher.
 </p>
 
 <p align="center">
@@ -30,7 +32,7 @@
 
 <p align="center">
   <a href="https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/latest"><b>Baixar Decode Launcher</b></a> ·
-  <a href="https://kaiqueaurelio.github.io/decode-open-source-hub/">Decode Hub</a>
+  <a href="https://decode-open-source-hub.vercel.app/">Decode Hub</a>
 </p>
 
 > [!NOTE]
@@ -97,38 +99,44 @@ Atualizações respeitam o formato pelo qual o aplicativo foi originalmente inst
 
 Registros de log são gravados em `logs/decode-launcher.log` na pasta de dados do usuário (`~/.local/share/decode-launcher` no Linux, `~/Library/Application Support/Decode Launcher` no macOS e `%LOCALAPPDATA%\Decode Launcher` no Windows).
 
-## 📥 Downloads Oficiais do Decode Launcher (v0.9.0)
+## 📥 Downloads Oficiais do Decode Launcher (release mais recente)
 
 <p align="center">
-  <a href="https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/download/v0.9.0/decode-launcher.exe">
+  <a href="https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/latest/download/decode-launcher.exe">
     <img src="https://img.shields.io/badge/Windows%20Installer-.exe-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="Baixar Windows Installer">
   </a>
   &nbsp;
-  <a href="https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/download/v0.9.0/decode-launcher-windows-x64.zip">
+  <a href="https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/latest/download/decode-launcher-windows-x64.zip">
     <img src="https://img.shields.io/badge/Windows%20Portable-.zip-238636?style=for-the-badge&logo=windows&logoColor=white" alt="Baixar Windows Portable">
   </a>
   &nbsp;
-  <a href="https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/download/v0.9.0/decode-launcher-linux-x86_64.tar.gz">
+  <a href="https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/latest/download/decode-launcher-linux-x86_64.tar.gz">
     <img src="https://img.shields.io/badge/Linux%20x86__64-.tar.gz-FCC624?style=for-the-badge&logo=linux&logoColor=black" alt="Baixar Linux .tar.gz">
   </a>
   &nbsp;
-  <a href="https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/download/v0.9.0/decode-launcher-macos.tar.gz">
+  <a href="https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/latest/download/decode-launcher-macos.tar.gz">
     <img src="https://img.shields.io/badge/macOS%20Universal-.tar.gz-000000?style=for-the-badge&logo=apple&logoColor=white" alt="Baixar macOS .tar.gz">
   </a>
 </p>
 
 | Sistema Operacional | Formato | Link de Download Direto | Descrição |
 | :--- | :--- | :--- | :--- |
-| **🪟 Windows (Instalador)** | `.exe` | [**⬇️ Baixar decode-launcher.exe**](https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/download/v0.9.0/decode-launcher.exe) | Instalador direto para Windows 10 e 11 x64 |
-| **🪟 Windows (Portátil)** | `.zip` | [**⬇️ Baixar decode-launcher-windows-x64.zip**](https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/download/v0.9.0/decode-launcher-windows-x64.zip) | Arquivo portátil ZIP (extrair e rodar sem instalar) |
-| **🐧 Linux (x86_64)** | `.tar.gz` | [**⬇️ Baixar decode-launcher-linux-x86_64.tar.gz**](https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/download/v0.9.0/decode-launcher-linux-x86_64.tar.gz) | Binário executável independente com ícones e atalhos |
-| **🍎 macOS** | `.tar.gz` | [**⬇️ Baixar decode-launcher-macos.tar.gz**](https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/download/v0.9.0/decode-launcher-macos.tar.gz) | Pacote universal macOS |
+| **🪟 Windows (Instalador)** | `.exe` | [**⬇️ Baixar decode-launcher.exe**](https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/latest/download/decode-launcher.exe) | Instalador direto para Windows 10 e 11 x64 |
+| **🪟 Windows (Portátil)** | `.zip` | [**⬇️ Baixar decode-launcher-windows-x64.zip**](https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/latest/download/decode-launcher-windows-x64.zip) | Arquivo portátil ZIP (extrair e rodar sem instalar) |
+| **🐧 Linux (x86_64)** | `.tar.gz` | [**⬇️ Baixar decode-launcher-linux-x86_64.tar.gz**](https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/latest/download/decode-launcher-linux-x86_64.tar.gz) | Binário executável independente com ícones e atalhos |
+| **🍎 macOS** | `.tar.gz` | [**⬇️ Baixar decode-launcher-macos.tar.gz**](https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/latest/download/decode-launcher-macos.tar.gz) | Pacote universal macOS |
 
 > 📌 **Ver todas as releases e códigos-fonte:** [GitHub Releases](https://github.com/Kaiqueaurelio/decode-open-source-hub/releases)
 
 ---
 
 ## Downloads
+
+> [!IMPORTANT]
+> **Formatos da release atual:** `.exe` e `.zip` portátil (Windows x64), `.AppImage` e `.tar.gz` (Linux x86_64)
+> e `.tar.gz` (macOS). As tabelas abaixo descrevem os formatos de paridade planejados (MSI, DMG, .deb, .rpm,
+> Flatpak, FreeBSD, web) — eles ainda **não** estão na release mais recente. Confira sempre os arquivos
+> publicados na página da release antes de baixar.
 
 Baixe a versão correspondente ao seu sistema a partir da [última versão (latest release)](https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/latest) ou navegue por [todas as releases](https://github.com/Kaiqueaurelio/decode-open-source-hub/releases). Cada publicação fornece um arquivo `SHA256SUMS.txt` para conferência de integridade.
 
@@ -228,19 +236,29 @@ O Decode Launcher gerencia a **Decode App Suite**: ferramentas criativas livres 
 
 | | Aplicativo | Finalidade | Código-fonte | Saiba mais |
 |:-:|---|---|---|---|
-| <img src="https://raw.githubusercontent.com/Kaiqueaurelio/decode-open-source-hub/main/assets/app-icon/hicolor/64x64/apps/com.decode.photocraft.png" alt="" width="32" height="32"> | **DecodePhoto** | Edição de imagens: camadas, máscaras, texto e suporte real a PSD | [GitHub](https://github.com/Kaiqueaurelio/decode-open-source-hub/tree/main/apps/photocraft) | [Site](https://decode-open-source-hub.vercel.app/#photocraft) |
-| <img src="https://raw.githubusercontent.com/Kaiqueaurelio/decode-open-source-hub/main/assets/app-icon/hicolor/64x64/apps/com.decode.vectorcraft.png" alt="" width="32" height="32"> | **DecodeVector** | Ilustração vetorial profissional | [GitHub](https://github.com/Kaiqueaurelio/decode-open-source-hub/tree/main/apps/vectorcraft) | [Site](https://decode-open-source-hub.vercel.app/#vectorcraft) |
-| <img src="https://raw.githubusercontent.com/Kaiqueaurelio/decode-open-source-hub/main/assets/app-icon/hicolor/64x64/apps/com.decode.filmcraft.png" alt="" width="32" height="32"> | **DecodeFilm** | Edição de vídeo, pós-produção, cor e áudio | [GitHub](https://github.com/Kaiqueaurelio/decode-open-source-hub/tree/main/apps/filmcraft) | [Site](https://decode-open-source-hub.vercel.app/#filmcraft) |
-| <img src="https://raw.githubusercontent.com/Kaiqueaurelio/decode-open-source-hub/main/assets/app-icon/hicolor/64x64/apps/com.decode.lightcraft.png" alt="" width="32" height="32"> | **DecodeLight** | Revelação RAW e catálogo de fotografias | [GitHub](https://github.com/Kaiqueaurelio/decode-open-source-hub/tree/main/apps/lightcraft) | [Site](https://decode-open-source-hub.vercel.app/#lightcraft) |
-| <img src="https://raw.githubusercontent.com/Kaiqueaurelio/decode-open-source-hub/main/assets/app-icon/hicolor/64x64/apps/com.decode.pdfcraft.png" alt="" width="32" height="32"> | **DecodePdf** | Leitura, anotação, organização e segurança em PDFs | [GitHub](https://github.com/Kaiqueaurelio/decode-open-source-hub/tree/main/apps/pdfcraft) | [Site](https://decode-open-source-hub.vercel.app/#pdfcraft) |
-| <img src="https://raw.githubusercontent.com/Kaiqueaurelio/decode-open-source-hub/main/assets/app-icon/hicolor/64x64/apps/com.decode.effectcraft.png" alt="" width="32" height="32"> | **DecodeEffect** | Motion graphics e efeitos visuais | [GitHub](https://github.com/Kaiqueaurelio/decode-open-source-hub/tree/main/apps/effectcraft) | [Site](https://decode-open-source-hub.vercel.app/#effectcraft) |
-| <img src="https://raw.githubusercontent.com/Kaiqueaurelio/decode-open-source-hub/main/assets/app-icon/hicolor/64x64/apps/com.decode.designcraft.png" alt="" width="32" height="32"> | **DecodeDesign** | Diagramação, editoração de páginas e publicação | [GitHub](https://github.com/Kaiqueaurelio/decode-open-source-hub/tree/main/apps/designcraft) | [Site](https://decode-open-source-hub.vercel.app/#designcraft) |
-| <img src="https://raw.githubusercontent.com/Kaiqueaurelio/decode-open-source-hub/main/assets/app-icon/hicolor/64x64/apps/com.decode.figcraft.png" alt="" width="32" height="32"> | **DecodeFig** | Design de interfaces de usuário e prototipagem interativa | [GitHub](https://github.com/Kaiqueaurelio/decode-open-source-hub/tree/main/apps/figcraft) | [Site](https://decode-open-source-hub.vercel.app/#figcraft) |
-| <img src="https://raw.githubusercontent.com/Kaiqueaurelio/decode-open-source-hub/main/assets/app-icon/hicolor/64x64/apps/com.decode.wordcraft.png" alt="" width="32" height="32"> | **DecodeWord** | Processamento de texto e formatação de documentos | [GitHub](https://github.com/Kaiqueaurelio/decode-open-source-hub/tree/main/apps/wordcraft) | [Site](https://decode-open-source-hub.vercel.app/#wordcraft) |
-| <img src="https://raw.githubusercontent.com/Kaiqueaurelio/decode-open-source-hub/main/assets/app-icon/hicolor/64x64/apps/com.decode.soundcraft.png" alt="" width="32" height="32"> | **DecodeSound** | Gravação, mixagem e edição de áudio multipista | [GitHub](https://github.com/Kaiqueaurelio/decode-open-source-hub/tree/main/apps/soundcraft) | [Site](https://decode-open-source-hub.vercel.app/#soundcraft) |
-| <img src="https://raw.githubusercontent.com/Kaiqueaurelio/decode-open-source-hub/main/assets/app-icon/hicolor/64x64/apps/com.decode.deckcraft.png" alt="" width="32" height="32"> | **DecodeDeck** | Apresentações e slides visuais | [GitHub](https://github.com/Kaiqueaurelio/decode-open-source-hub/tree/main/apps/deckcraft) | [Site](https://decode-open-source-hub.vercel.app/#deckcraft) |
-| <img src="https://raw.githubusercontent.com/Kaiqueaurelio/decodecad/main/assets/app-icon/hicolor/64x64/apps/com.decode.cadcraft.png" alt="" width="32" height="32"> | **DecodeCAD** | Projeto e desenho técnico assistido por computador (CAD) | [GitHub](https://github.com/Kaiqueaurelio/decodecad) | [Site](https://decode-open-source-hub.vercel.app/#cadcraft) |
-| <img src="https://raw.githubusercontent.com/Kaiqueaurelio/decode-open-source-hub/main/assets/app-icon/hicolor/64x64/apps/com.decode.gridcraft.png" alt="" width="32" height="32"> | **DecodeGrid** | Planilhas eletrônicas e processamento de dados | [GitHub](https://github.com/Kaiqueaurelio/decode-open-source-hub/tree/main/apps/gridcraft) | [Site](https://decode-open-source-hub.vercel.app/#gridcraft) |
+| <img src="https://raw.githubusercontent.com/Kaiqueaurelio/decode-open-source-hub/main/assets/app-icons/decode-photo.png" alt="" width="32" height="32"> | **DecodePhoto** | Edição de imagens: camadas, máscaras, texto e suporte real a PSD | [GitHub](https://github.com/Kaiqueaurelio/decode-open-source-hub/tree/main/apps/decode-photo) | [Site](https://decode-open-source-hub.vercel.app/#card-decode-photo) |
+| <img src="https://raw.githubusercontent.com/Kaiqueaurelio/decode-open-source-hub/main/assets/app-icons/decode-vector.png" alt="" width="32" height="32"> | **DecodeVector** | Ilustração vetorial profissional | [GitHub](https://github.com/Kaiqueaurelio/decode-open-source-hub/tree/main/apps/decode-vector) | [Site](https://decode-open-source-hub.vercel.app/#card-decode-vector) |
+| <img src="https://raw.githubusercontent.com/Kaiqueaurelio/decode-open-source-hub/main/assets/app-icons/decode-film.png" alt="" width="32" height="32"> | **DecodeFilm** | Edição de vídeo, pós-produção, cor e áudio | [GitHub](https://github.com/Kaiqueaurelio/decode-open-source-hub/tree/main/apps/decode-film) | [Site](https://decode-open-source-hub.vercel.app/#card-decode-film) |
+| <img src="https://raw.githubusercontent.com/Kaiqueaurelio/decode-open-source-hub/main/assets/app-icons/decode-light.png" alt="" width="32" height="32"> | **DecodeLight** | Revelação RAW e catálogo de fotografias | [GitHub](https://github.com/Kaiqueaurelio/decode-open-source-hub/tree/main/apps/decode-light) | [Site](https://decode-open-source-hub.vercel.app/#card-decode-light) |
+| <img src="https://raw.githubusercontent.com/Kaiqueaurelio/decode-open-source-hub/main/assets/app-icons/decode-pdf.png" alt="" width="32" height="32"> | **DecodePdf** | Leitura, anotação, organização e segurança em PDFs | [GitHub](https://github.com/Kaiqueaurelio/decode-open-source-hub/tree/main/apps/decode-pdf) | [Site](https://decode-open-source-hub.vercel.app/#card-decode-pdf) |
+| <img src="https://raw.githubusercontent.com/Kaiqueaurelio/decode-open-source-hub/main/assets/app-icons/decode-effect.png" alt="" width="32" height="32"> | **DecodeEffect** | Motion graphics e efeitos visuais | [GitHub](https://github.com/Kaiqueaurelio/decode-open-source-hub/tree/main/apps/decode-effect) | [Site](https://decode-open-source-hub.vercel.app/#card-decode-effect) |
+| <img src="https://raw.githubusercontent.com/Kaiqueaurelio/decode-open-source-hub/main/assets/app-icons/decode-design.png" alt="" width="32" height="32"> | **DecodeDesign** | Diagramação, editoração de páginas e publicação | [GitHub](https://github.com/Kaiqueaurelio/decode-open-source-hub/tree/main/apps/decode-design) | [Site](https://decode-open-source-hub.vercel.app/#card-decode-design) |
+| <img src="https://raw.githubusercontent.com/Kaiqueaurelio/decode-open-source-hub/main/assets/app-icons/decode-fig.png" alt="" width="32" height="32"> | **DecodeFig** | Design de interfaces de usuário e prototipagem interativa | [GitHub](https://github.com/Kaiqueaurelio/decode-open-source-hub/tree/main/apps/decode-fig) | [Site](https://decode-open-source-hub.vercel.app/#card-decode-fig) |
+| <img src="https://raw.githubusercontent.com/Kaiqueaurelio/decode-open-source-hub/main/assets/app-icons/decode-word.png" alt="" width="32" height="32"> | **DecodeWord** | Processamento de texto e formatação de documentos | [GitHub](https://github.com/Kaiqueaurelio/decode-open-source-hub/tree/main/apps/decode-word) | [Site](https://decode-open-source-hub.vercel.app/#card-decode-word) |
+| <img src="https://raw.githubusercontent.com/Kaiqueaurelio/decode-open-source-hub/main/assets/app-icons/decode-sound.png" alt="" width="32" height="32"> | **DecodeSound** | Gravação, mixagem e edição de áudio multipista | [GitHub](https://github.com/Kaiqueaurelio/decode-open-source-hub/tree/main/apps/decode-sound) | [Site](https://decode-open-source-hub.vercel.app/#card-decode-sound) |
+| <img src="https://raw.githubusercontent.com/Kaiqueaurelio/decode-open-source-hub/main/assets/app-icons/decode-deck.png" alt="" width="32" height="32"> | **DecodeDeck** | Apresentações e slides visuais | [GitHub](https://github.com/Kaiqueaurelio/decode-open-source-hub/tree/main/apps/decode-deck) | [Site](https://decode-open-source-hub.vercel.app/#card-decode-deck) |
+| <img src="https://raw.githubusercontent.com/Kaiqueaurelio/decode-open-source-hub/main/assets/app-icons/decode-cad.png" alt="" width="32" height="32"> | **DecodeCAD** | Projeto e desenho técnico assistido por computador (CAD) | [GitHub](https://github.com/Kaiqueaurelio/decodecad) | [Site](https://decode-open-source-hub.vercel.app/#card-decode-cad) |
+| <img src="https://raw.githubusercontent.com/Kaiqueaurelio/decode-open-source-hub/main/assets/app-icons/decode-grid.png" alt="" width="32" height="32"> | **DecodeGrid** | Planilhas eletrônicas e processamento de dados | [GitHub](https://github.com/Kaiqueaurelio/decode-open-source-hub/tree/main/apps/decode-grid) | [Site](https://decode-open-source-hub.vercel.app/#card-decode-grid) |
+| <img src="https://raw.githubusercontent.com/Kaiqueaurelio/decode-open-source-hub/main/assets/app-icons/decode-ani.svg" alt="" width="32" height="32"> | **Decode Ani** | Animação vetorial 2D — pacotes portáteis nas releases do repositório próprio; ainda não instala pelo Launcher | [GitHub](https://github.com/Kaiqueaurelio/decode-ani) | [Site](https://decode-open-source-hub.vercel.app/#card-decode-ani) |
+| <img src="https://raw.githubusercontent.com/Kaiqueaurelio/decode-open-source-hub/main/assets/app-icons/decode-texture.svg" alt="" width="32" height="32"> | **Decode Texture** | Pintura de textura 3D — pacotes portáteis nas releases do repositório próprio; ainda não instala pelo Launcher | [GitHub](https://github.com/Kaiqueaurelio/decode-texture) | [Site](https://decode-open-source-hub.vercel.app/#card-decode-texture) |
+| <img src="https://raw.githubusercontent.com/Kaiqueaurelio/decode-open-source-hub/main/assets/app-icons/decode-material.svg" alt="" width="32" height="32"> | **Decode Material** | Materiais procedurais — pacotes portáteis nas releases do repositório próprio; ainda não instala pelo Launcher | [GitHub](https://github.com/Kaiqueaurelio/decode-material) | [Site](https://decode-open-source-hub.vercel.app/#card-decode-material) |
+| <img src="https://raw.githubusercontent.com/Kaiqueaurelio/decode-open-source-hub/main/assets/app-icons/decode-anything.svg" alt="" width="32" height="32"> | **Decode Anything** | Exploração e criação de software — pacotes portáteis nas releases do repositório próprio; ainda não instala pelo Launcher | [GitHub](https://github.com/Kaiqueaurelio/decode-anything) | [Site](https://decode-open-source-hub.vercel.app/#card-decode-anything) |
+| <img src="https://raw.githubusercontent.com/Kaiqueaurelio/decode-open-source-hub/main/assets/app-icons/decode-loop.svg" alt="" width="32" height="32"> | **Decode Loop** | Produção musical — pacotes portáteis nas releases do repositório próprio; ainda não instala pelo Launcher | [GitHub](https://github.com/Kaiqueaurelio/decode-loop) | [Site](https://decode-open-source-hub.vercel.app/#card-decode-loop) |
+| <img src="https://raw.githubusercontent.com/Kaiqueaurelio/decode-open-source-hub/main/assets/app-icons/decode-stencil.svg" alt="" width="32" height="32"> | **Decode Stencil** | Preparação de corte — pacotes portáteis nas releases do repositório próprio; ainda não instala pelo Launcher | [GitHub](https://github.com/Kaiqueaurelio/decode-stencil) | [Site](https://decode-open-source-hub.vercel.app/#card-decode-stencil) |
+| <img src="https://raw.githubusercontent.com/Kaiqueaurelio/decode-open-source-hub/main/assets/app-icons/decode-font.svg" alt="" width="32" height="32"> | **Decode Font** | Gerenciador de fontes — pacotes portáteis nas releases do repositório próprio; ainda não instala pelo Launcher | [GitHub](https://github.com/Kaiqueaurelio/decode-font) | [Site](https://decode-open-source-hub.vercel.app/#card-decode-font) |
+| <img src="https://raw.githubusercontent.com/Kaiqueaurelio/decode-open-source-hub/main/assets/app-icons/decode-craft.png" alt="" width="32" height="32"> | **DecodeCraft** | Estúdio de IA generativa — somente código-fonte por enquanto | [GitHub](https://github.com/Kaiqueaurelio/decode-open-source-hub/tree/main/apps/decode-craft) | [Site](https://decode-open-source-hub.vercel.app/#card-decode-craft) |
+| <img src="https://raw.githubusercontent.com/Kaiqueaurelio/decode-open-source-hub/main/assets/app-icons/decode-craftx.png" alt="" width="32" height="32"> | **DecodeCraftX** | Plataforma multimodal de IA — somente código-fonte por enquanto | [GitHub](https://github.com/Kaiqueaurelio/decode-open-source-hub/tree/main/apps/decode-craftx) | [Site](https://decode-open-source-hub.vercel.app/#card-decode-craftx) |
+| <img src="https://raw.githubusercontent.com/Kaiqueaurelio/decode-open-source-hub/main/assets/app-icons/decode-clip.png" alt="" width="32" height="32"> | **DecodeClip** | Vídeo e IA — somente código-fonte por enquanto | [GitHub](https://github.com/Kaiqueaurelio/decode-open-source-hub/tree/main/apps/decode-clip) | [Site](https://decode-open-source-hub.vercel.app/#card-decode-clip) |
 
 <br>
 
@@ -264,15 +282,15 @@ A comunidade desenvolveu soluções para o ecossistema antes de nós, e o Decode
 
 | Projeto | Autor | Contribuição e aprendizado |
 |---|---|---|
-| [Decode Suite Updater](https://github.com/Lyraedan/Decode-Suit-Updater) | [@Lyraedan](https://github.com/Lyraedan) | Detecção de aplicativos instalados ou removidos externamente via varredura em segundo plano, suporte a Arch/AUR via pacman e seletor por sistema operacional |
+| Decode Suite Updater (repositório não encontrado em 23/12/2026) | [@Lyraedan](https://github.com/Lyraedan) | Detecção de aplicativos instalados ou removidos externamente via varredura em segundo plano, suporte a Arch/AUR via pacman e seletor por sistema operacional |
 | [craftcenter](https://github.com/avokadosauce/craftcenter) | [@avokadosauce](https://github.com/avokadosauce) | Descoberta da versão mais recente sem gastar cota da API (redirecionamento de `releases/latest` + `SHA256SUMS.txt`) e validação de arquivos |
 | [CRAFTSPACE](https://github.com/emircesur/CRAFTSPACE) | [@emircesur](https://github.com/emircesur) | Reconhecimento de aplicativos preexistentes, fallback elegante para limite de taxa do GitHub e notificações de atualização |
 | [GetCraft](https://github.com/mbirnbach/getcraft) | [@mbirnbach](https://github.com/mbirnbach) | Seleção do binário exato por SO e arquitetura, detecção de pacotes no Windows Installer e macOS, launcher nativo em Rust/egui |
 | [CraftHub](https://github.com/CraftHubLauncher/CraftHub) | [CraftHubLauncher](https://github.com/CraftHubLauncher) | Verificações estritas de integridade de downloads, mensagens claras de cota e proteção contra substituição de aplicativo em execução |
 | [artcraft-suite](https://github.com/erikerikerik/artcraft-suite) | [@erikerikerik](https://github.com/erikerikerik) | Verificação de releases com cache ETag e recuperação limpa contra interrupções de download |
 | [Decode Apps Launcher & Installer](https://github.com/ZifuM/Craft-apps-launcher-installer) | [@ZifuM](https://github.com/ZifuM) | Fallbacks de páginas de release e inicialização limpa de AppImages |
-| [Decode Launcher](https://github.com/EricVogt93/decode-launcher) | [@EricVogt93](https://github.com/EricVogt93) | Integração de AppImages ao desktop e mecanismo seguro de auto-atualização |
-| [LandingCraft](https://github.com/rallegretti/LandingCraft) | [@rallegretti](https://github.com/rallegretti) | Interação direta com o Windows Installer e oferta de versões estáveis |
+| Decode Launcher (repositório não encontrado em 23/12/2026) | [@EricVogt93](https://github.com/EricVogt93) | Integração de AppImages ao desktop e mecanismo seguro de auto-atualização |
+| LandingCraft (repositório não encontrado em 23/12/2026) | [@rallegretti](https://github.com/rallegretti) | Interação direta com o Windows Installer e oferta de versões estáveis |
 | [Decode Apps Manager](https://github.com/CryptoKey98/craft-apps-manager) | [@CryptoKey98](https://github.com/CryptoKey98) | Verificações periódicas agendadas em segundo plano e opções por aplicativo |
 | [Decode Hub Launcher](https://github.com/tinyplayerss/artcraft-hub-launcher) | [@tinyplayerss](https://github.com/tinyplayerss) | Central visual única e acolhedora para toda a suíte |
 | [CraftHub](https://github.com/MegaTheLEGEND/CraftHub) | [@MegaTheLEGEND](https://github.com/MegaTheLEGEND) | Execução de compilações web dos aplicativos a partir de servidor local |
@@ -289,6 +307,6 @@ Os ícones dos aplicativos (`assets/app-icons/`) são os ícones originais de ca
 Os ativos de marca e identidade visual Decode estão protegidos sob suas diretrizes em [`docs/brand/`](docs/brand/).
 
 <p align="center">
-  <a href="https://kaiqueaurelio.github.io/decode-open-source-hub/"><img alt="Decode" src="docs/brand/decode-mark.svg" width="28"></a><br>
-  <sub>Desenvolvido pela equipe e comunidade <a href="https://kaiqueaurelio.github.io/decode-open-source-hub/">Decode</a>.</sub>
+  <a href="https://decode-open-source-hub.vercel.app/"><img alt="Decode" src="docs/brand/decode-mark.svg" width="28"></a><br>
+  <sub>Desenvolvido pela equipe e comunidade <a href="https://decode-open-source-hub.vercel.app/">Decode</a>.</sub>
 </p>

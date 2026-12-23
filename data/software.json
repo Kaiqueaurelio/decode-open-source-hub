@@ -7,7 +7,7 @@
     "hero": "assets/apps/photocraft/hero.webp",
     "category": "Editor de imagens",
     "kind": "Aplicativo Decode",
-    "tagline": "O editor de imagens open source que você já sabe usar.",
+    "tagline": "Camadas, máscaras, ajustes, texto e PSD em editor nativo em Rust.",
     "description": "Camadas, máscaras, ajustes, texto e arquivos PSD reais em um aplicativo nativo em Rust. Edição Decode mantida neste monorepo a partir de código aberto, com licenças e atribuições preservadas no diretório do app.",
     "platforms": [
       "Windows",
@@ -27,7 +27,9 @@
       "Editor de imagens"
     ],
     "stage": "Alpha inicial",
-    "featured": true
+    "featured": true,
+    "downloadWindows": "https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/download/v0.9.4/photocraft-0.9.4-windows-x64-portable.zip",
+    "downloadLinux": "https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/download/v0.9.4/photocraft-0.9.4-linux-x86_64.tar.gz"
   },
   {
     "number": "02",
@@ -57,7 +59,9 @@
       "Ilustração vetorial"
     ],
     "stage": "Em desenvolvimento",
-    "featured": true
+    "featured": true,
+    "downloadWindows": "https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/download/v0.9.4/vectorcraft-0.9.4-windows-x64-portable.zip",
+    "downloadLinux": "https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/download/v0.9.4/vectorcraft-0.9.4-linux-x86_64.tar.gz"
   },
   {
     "number": "03",
@@ -67,7 +71,7 @@
     "hero": "assets/apps/filmcraft/hero.webp",
     "category": "Editor de vídeo",
     "kind": "Aplicativo Decode",
-    "tagline": "Edição de vídeo profissional e open source, em Rust.",
+    "tagline": "Timeline multipista, composição em tempo real, cor e áudio, em Rust.",
     "description": "Timeline multipista, composição em tempo real, cor e áudio em um editor não linear nativo. Edição Decode mantida neste monorepo a partir de código aberto, com licenças e atribuições preservadas.",
     "platforms": [
       "Windows",
@@ -87,7 +91,9 @@
       "Editor de vídeo"
     ],
     "stage": "Em desenvolvimento",
-    "featured": true
+    "featured": true,
+    "downloadWindows": "https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/download/v0.9.4/filmcraft-0.9.4-windows-x64-portable.zip",
+    "downloadLinux": "https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/download/v0.9.4/filmcraft-0.9.4-linux-x86_64.tar.gz"
   },
   {
     "number": "04",
@@ -117,7 +123,9 @@
       "Biblioteca de fotos e RAW"
     ],
     "stage": "Em desenvolvimento",
-    "featured": false
+    "featured": false,
+    "downloadWindows": "https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/download/v0.9.4/lightcraft-0.9.4-windows-x64-portable.zip",
+    "downloadLinux": "https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/download/v0.9.4/lightcraft-0.9.4-linux-x86_64.tar.gz"
   },
   {
     "number": "05",
@@ -147,7 +155,9 @@
       "Banco de trabalho PDF"
     ],
     "stage": "Alpha inicial",
-    "featured": false
+    "featured": false,
+    "downloadWindows": "https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/download/v0.9.4/pdfcraft-0.9.4-windows-x64-portable.zip",
+    "downloadLinux": "https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/download/v0.9.4/pdfcraft-0.9.4-linux-x86_64.tar.gz"
   },
   {
     "number": "06",
@@ -177,7 +187,9 @@
       "Motion graphics e VFX"
     ],
     "stage": "Em desenvolvimento",
-    "featured": false
+    "featured": false,
+    "downloadWindows": "https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/download/v0.9.4/effectcraft-0.9.4-windows-x64-portable.zip",
+    "downloadLinux": "https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/download/v0.9.4/effectcraft-0.9.4-linux-x86_64.tar.gz"
   },
   {
     "number": "07",
@@ -207,7 +219,9 @@
       "Diagramação e publicação"
     ],
     "stage": "Em desenvolvimento",
-    "featured": false
+    "featured": false,
+    "downloadWindows": "https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/download/v0.9.4/designcraft-0.9.4-windows-x64-portable.zip",
+    "downloadLinux": "https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/download/v0.9.4/designcraft-0.9.4-linux-x86_64.tar.gz"
   },
   {
     "number": "08",
@@ -237,7 +251,9 @@
       "Design de interfaces"
     ],
     "stage": "Alpha inicial",
-    "featured": false
+    "featured": false,
+    "downloadWindows": "https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/download/v0.9.4/figcraft-0.9.4-windows-x64-portable.zip",
+    "downloadLinux": "https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/download/v0.9.4/figcraft-0.9.4-linux-x86_64.tar.gz"
   },
   {
     "number": "09",
@@ -267,7 +283,9 @@
       "Estação de áudio digital"
     ],
     "stage": "Em desenvolvimento",
-    "featured": false
+    "featured": false,
+    "downloadWindows": "https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/download/v0.9.4/soundcraft-0.9.4-windows-x64-portable.zip",
+    "downloadLinux": "https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/download/v0.9.4/soundcraft-0.9.4-linux-x86_64.tar.gz"
   },
   {
     "number": "10",
@@ -297,7 +315,9 @@
       "Processador de texto"
     ],
     "stage": "Em desenvolvimento",
-    "featured": false
+    "featured": false,
+    "downloadWindows": "https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/download/v0.9.4/wordcraft-0.9.4-windows-x64-portable.zip",
+    "downloadLinux": "https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/download/v0.9.4/wordcraft-0.9.4-linux-x86_64.tar.gz"
   },
   {
     "number": "11",
@@ -327,7 +347,9 @@
       "Apresentações"
     ],
     "stage": "Em desenvolvimento",
-    "featured": false
+    "featured": false,
+    "downloadWindows": "https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/download/v0.9.4/deckcraft-0.9.4-windows-x64-portable.zip",
+    "downloadLinux": "https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/download/v0.9.4/deckcraft-0.9.4-linux-x86_64.tar.gz"
   },
   {
     "number": "12",
@@ -357,7 +379,9 @@
       "CAD e desenho técnico"
     ],
     "stage": "Em desenvolvimento",
-    "featured": false
+    "featured": false,
+    "downloadWindows": "https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/download/v0.9.4/cadcraft-0.9.4-windows-x64-portable.zip",
+    "downloadLinux": "https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/download/v0.9.4/cadcraft-0.9.4-linux-x86_64.tar.gz"
   },
   {
     "number": "13",
@@ -387,7 +411,9 @@
       "Planilhas e dados"
     ],
     "stage": "Em desenvolvimento",
-    "featured": false
+    "featured": false,
+    "downloadWindows": "https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/download/v0.9.4/gridcraft-0.9.4-windows-x64-portable.zip",
+    "downloadLinux": "https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/download/v0.9.4/gridcraft-0.9.4-linux-x86_64.tar.gz"
   },
   {
     "number": "14",
@@ -460,7 +486,7 @@
     "hero": "",
     "category": "Vídeo e IA",
     "kind": "Aplicativo Decode",
-    "tagline": "Geração e edição inteligente de clipes e cortes virais com IA.",
+    "tagline": "Vídeos longos viram clipes verticais com reenquadramento e legendas dinâmicas.",
     "description": "Transforma vídeos longos em clipes verticais com reenquadramento inteligente, legendas dinâmicas, detecção de rostos e automação com MCP. Código-fonte neste monorepo; ainda sem instalador nas releases do hub.",
     "platforms": [
       "Linux",
@@ -477,7 +503,6 @@
     "tags": [
       "DecodeClip",
       "decode-clip",
-      "rust",
       "open-source",
       "Vídeo e IA"
     ],
@@ -493,15 +518,15 @@
     "category": "Animação 2D",
     "kind": "Aplicativo Decode",
     "tagline": "Animação vetorial 2D em Rust, quadro a quadro e com interpolação.",
-    "description": "Editor de animação 2D vetorial: palco, linha do tempo em camadas e interpolação clássica. Edição Decode mantida em repositório próprio a partir de código aberto (Apache-2.0, atribuição preservada); pacotes portáteis para Linux, Windows e macOS nas releases do repositório.",
+    "description": "Editor de animação 2D vetorial: palco, linha do tempo em camadas e interpolação clássica. Edição Decode mantida em repositório próprio a partir de código aberto (MIT OR Apache-2.0, atribuição preservada); pacotes portáteis para Linux, Windows e macOS nas releases do repositório.",
     "platforms": [
       "Windows",
       "Linux",
       "macOS"
     ],
     "installers": true,
-    "license": "Apache-2.0",
-    "licenseUrl": "https://github.com/Kaiqueaurelio/decode-ani",
+    "license": "MIT OR Apache-2.0",
+    "licenseUrl": "https://github.com/Kaiqueaurelio/decode-ani/blob/main/LICENSE-APACHE",
     "websiteUrl": "https://decode-open-source-hub.vercel.app",
     "sourceUrl": "https://github.com/Kaiqueaurelio/decode-ani",
     "downloadUrl": "https://github.com/Kaiqueaurelio/decode-ani/releases/latest",
@@ -527,15 +552,15 @@
     "category": "Pintura de textura 3D",
     "kind": "Aplicativo Decode",
     "tagline": "Pintura de texturas 3D com visão UV e camadas.",
-    "description": "Fluxo de pintura de texturas para modelos 3D, com viewport 3D, visão UV 2D e pilha de camadas. Edição Decode mantida em repositório próprio a partir de código aberto (Apache-2.0, atribuição preservada); pacotes portáteis para Linux, Windows e macOS nas releases do repositório.",
+    "description": "Fluxo de pintura de texturas para modelos 3D, com viewport 3D, visão UV 2D e pilha de camadas. Edição Decode mantida em repositório próprio a partir de código aberto (MIT OR Apache-2.0, atribuição preservada); pacotes portáteis para Linux, Windows e macOS nas releases do repositório.",
     "platforms": [
       "Windows",
       "Linux",
       "macOS"
     ],
     "installers": true,
-    "license": "Apache-2.0",
-    "licenseUrl": "https://github.com/Kaiqueaurelio/decode-texture",
+    "license": "MIT OR Apache-2.0",
+    "licenseUrl": "https://github.com/Kaiqueaurelio/decode-texture/blob/main/LICENSE-APACHE",
     "websiteUrl": "https://decode-open-source-hub.vercel.app",
     "sourceUrl": "https://github.com/Kaiqueaurelio/decode-texture",
     "downloadUrl": "https://github.com/Kaiqueaurelio/decode-texture/releases/latest",
@@ -561,15 +586,15 @@
     "category": "Materiais procedurais",
     "kind": "Aplicativo Decode",
     "tagline": "Materiais procedurais por nós, com prévia 3D ao vivo.",
-    "description": "Designer de materiais baseado em nós: grafo procedural com miniaturas ao vivo e prévia 3D. Edição Decode mantida em repositório próprio a partir de código aberto (Apache-2.0, atribuição preservada); pacotes portáteis para Linux, Windows e macOS nas releases do repositório.",
+    "description": "Designer de materiais baseado em nós: grafo procedural com miniaturas ao vivo e prévia 3D. Edição Decode mantida em repositório próprio a partir de código aberto (MIT OR Apache-2.0, atribuição preservada); pacotes portáteis para Linux, Windows e macOS nas releases do repositório.",
     "platforms": [
       "Windows",
       "Linux",
       "macOS"
     ],
     "installers": true,
-    "license": "Apache-2.0",
-    "licenseUrl": "https://github.com/Kaiqueaurelio/decode-material",
+    "license": "MIT OR Apache-2.0",
+    "licenseUrl": "https://github.com/Kaiqueaurelio/decode-material/blob/main/LICENSE-APACHE",
     "websiteUrl": "https://decode-open-source-hub.vercel.app",
     "sourceUrl": "https://github.com/Kaiqueaurelio/decode-material",
     "downloadUrl": "https://github.com/Kaiqueaurelio/decode-material/releases/latest",
@@ -594,16 +619,16 @@
     "hero": "",
     "category": "Exploração e criação de software",
     "kind": "Aplicativo Decode",
-    "tagline": "Entenda como qualquer software funciona e crie a sua versão.",
-    "description": "Ferramenta para explorar como um software funciona e construir a própria versão, com plano e verificações. Edição Decode mantida em repositório próprio a partir de código aberto (Apache-2.0, atribuição preservada); pacotes portáteis para Linux, Windows e macOS nas releases do repositório.",
+    "tagline": "Explore como um software funciona e construa a sua versão, com plano e verificações.",
+    "description": "Ferramenta para explorar como um software funciona e construir a própria versão, com plano e verificações. Edição Decode mantida em repositório próprio a partir de código aberto (MIT OR Apache-2.0, atribuição preservada); pacotes portáteis para Linux, Windows e macOS nas releases do repositório.",
     "platforms": [
       "Windows",
       "Linux",
       "macOS"
     ],
     "installers": true,
-    "license": "Apache-2.0",
-    "licenseUrl": "https://github.com/Kaiqueaurelio/decode-anything",
+    "license": "MIT OR Apache-2.0",
+    "licenseUrl": "https://github.com/Kaiqueaurelio/decode-anything/blob/main/LICENSE-APACHE",
     "websiteUrl": "https://decode-open-source-hub.vercel.app",
     "sourceUrl": "https://github.com/Kaiqueaurelio/decode-anything",
     "downloadUrl": "https://github.com/Kaiqueaurelio/decode-anything/releases/latest",
@@ -629,15 +654,15 @@
     "category": "Produção musical",
     "kind": "Aplicativo Decode",
     "tagline": "Estúdio de produção musical e criação de beats em Rust.",
-    "description": "Produção musical e beat maker nativo em Rust. Edição Decode mantida em repositório próprio a partir de código aberto (Apache-2.0, atribuição preservada); pacotes portáteis para Linux, Windows e macOS nas releases do repositório.",
+    "description": "Produção musical e beat maker nativo em Rust. Edição Decode mantida em repositório próprio a partir de código aberto (MIT OR Apache-2.0, atribuição preservada); pacotes portáteis para Linux, Windows e macOS nas releases do repositório.",
     "platforms": [
       "Windows",
       "Linux",
       "macOS"
     ],
     "installers": true,
-    "license": "Apache-2.0",
-    "licenseUrl": "https://github.com/Kaiqueaurelio/decode-loop",
+    "license": "MIT OR Apache-2.0",
+    "licenseUrl": "https://github.com/Kaiqueaurelio/decode-loop/blob/main/LICENSE-APACHE",
     "websiteUrl": "https://decode-open-source-hub.vercel.app",
     "sourceUrl": "https://github.com/Kaiqueaurelio/decode-loop",
     "downloadUrl": "https://github.com/Kaiqueaurelio/decode-loop/releases/latest",
@@ -663,15 +688,15 @@
     "category": "Preparação de corte",
     "kind": "Aplicativo Decode",
     "tagline": "Preparação de arquivos para corte — bem no início.",
-    "description": "Ferramenta de preparação para corte em desenvolvimento bem inicial, ainda não pronta para uso geral. Edição Decode mantida em repositório próprio a partir de código aberto (Apache-2.0, atribuição preservada); pacotes portáteis para Linux, Windows e macOS nas releases do repositório.",
+    "description": "Ferramenta de preparação para corte em desenvolvimento bem inicial, ainda não pronta para uso geral. Edição Decode mantida em repositório próprio a partir de código aberto (MIT OR Apache-2.0, atribuição preservada); pacotes portáteis para Linux, Windows e macOS nas releases do repositório.",
     "platforms": [
       "Windows",
       "Linux",
       "macOS"
     ],
     "installers": true,
-    "license": "Apache-2.0",
-    "licenseUrl": "https://github.com/Kaiqueaurelio/decode-stencil",
+    "license": "MIT OR Apache-2.0",
+    "licenseUrl": "https://github.com/Kaiqueaurelio/decode-stencil/blob/main/LICENSE-APACHE",
     "websiteUrl": "https://decode-open-source-hub.vercel.app",
     "sourceUrl": "https://github.com/Kaiqueaurelio/decode-stencil",
     "downloadUrl": "https://github.com/Kaiqueaurelio/decode-stencil/releases/latest",
@@ -697,15 +722,15 @@
     "category": "Gerenciador de fontes",
     "kind": "Aplicativo Decode",
     "tagline": "Gerenciador de fontes multiplataforma da suíte.",
-    "description": "Gerenciamento de fontes para os aplicativos da suíte Decode. Edição Decode mantida em repositório próprio a partir de código aberto (Apache-2.0, atribuição preservada); pacotes portáteis para Linux, Windows e macOS nas releases do repositório.",
+    "description": "Gerenciamento de fontes para os aplicativos da suíte Decode. Edição Decode mantida em repositório próprio a partir de código aberto (MIT OR Apache-2.0, atribuição preservada); pacotes portáteis para Linux, Windows e macOS nas releases do repositório.",
     "platforms": [
       "Windows",
       "Linux",
       "macOS"
     ],
     "installers": true,
-    "license": "Apache-2.0",
-    "licenseUrl": "https://github.com/Kaiqueaurelio/decode-font",
+    "license": "MIT OR Apache-2.0",
+    "licenseUrl": "https://github.com/Kaiqueaurelio/decode-font/blob/main/LICENSE-APACHE",
     "websiteUrl": "https://decode-open-source-hub.vercel.app",
     "sourceUrl": "https://github.com/Kaiqueaurelio/decode-font",
     "downloadUrl": "https://github.com/Kaiqueaurelio/decode-font/releases/latest",
@@ -730,7 +755,7 @@
     "hero": "",
     "category": "Launchers e utilitários",
     "kind": "Launcher",
-    "tagline": "Instala todos os apps da suíte e mantém tudo atualizado.",
+    "tagline": "Descobre, instala, abre e atualiza os apps da suíte — early alpha.",
     "description": "Launcher nativo em Rust para descobrir, instalar, abrir e atualizar os aplicativos da suíte Decode, com verificação SHA-256. Estágio early alpha; confira a release mais recente antes de baixar.",
     "platforms": [
       "Windows",
@@ -745,7 +770,7 @@
     "downloadUrl": "https://github.com/Kaiqueaurelio/decode-open-source-hub/releases/latest",
     "tags": [
       "Decode Launcher",
-      "launcher",
+      "decode-launcher",
       "rust",
       "instalador",
       "atualizações"

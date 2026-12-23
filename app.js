@@ -51,12 +51,6 @@
     "decode-launcher": { number: "24", role: "Instalador e atualizador da suíte", cleanName: "Launcher", accent: "#fbbf24", iconBg: "#382905", icon: "decode-launcher.png", appClass: "app-decode-launcher", cmd: "cd launcher && cargo run --release -p decode-launcher" }
   };
 
-  appMetadata["decode-vector"] = appMetadata.vectorcraft;
-  appMetadata["decode-light"] = appMetadata.lightcraft;
-  appMetadata["decode-pdf"] = appMetadata.pdfcraft;
-  appMetadata["decode-word"] = appMetadata.wordcraft;
-  appMetadata["decode-grid"] = appMetadata.gridcraft;
-  appMetadata["decode-sound"] = appMetadata.soundcraft;
 
   var appColors = {
     "decode-photo": "#2f7bf5", "decode-vector": "#e8573f", "decode-film": "#8b5cf6",
@@ -446,6 +440,22 @@
     document.getElementById("modal-title").textContent = item.name;
     document.getElementById("modal-role").textContent = meta.number + " · " + meta.role + " · Suíte Decode";
     document.getElementById("modal-desc").textContent = item.description;
+    var licenseEl = document.getElementById("modal-license");
+    if (licenseEl) {
+      var licenseText = item.license === "Ver repositório"
+        ? "Licença: ainda não definida — uso e redistribuição não autorizados além da leitura do código."
+        : "Licença: " + item.license + " — avisos e atribuição no repositório.";
+      licenseEl.textContent = "";
+      licenseEl.appendChild(document.createTextNode(licenseText + " "));
+      if (item.licenseUrl) {
+        var licenseLink = document.createElement("a");
+        licenseLink.href = item.licenseUrl;
+        licenseLink.target = "_blank";
+        licenseLink.rel = "noopener noreferrer";
+        licenseLink.textContent = "Ver licença ↗";
+        licenseEl.appendChild(licenseLink);
+      }
+    }
     document.getElementById("modal-cmd").textContent = meta.cmd;
     var heroImg = document.getElementById("modal-hero-img");
     if (heroImg) {

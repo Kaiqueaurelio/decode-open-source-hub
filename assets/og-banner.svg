@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="Decode Apps — vinte e três apps, uma suíte">
+  <title>Decode Apps — vinte e três apps, uma suíte</title>
+  <!-- og:image / social preview do Decode Open Source Hub (1200×630).
+       Fundo sólido azul-noite dessaturado, flat, sem gradiente/neon/glass.
+       Para uso real nas redes, exportar PNG 1200×630 a partir deste SVG. -->
+  <rect width="1200" height="630" fill="#22344a"/>
+  <!-- motivo: grade de apps (mesma linguagem do ícone do Launcher) -->
+  <g>
+    <rect x="896" y="120" width="84" height="84" rx="18" fill="#7d9bb3"/>
+    <rect x="1000" y="120" width="84" height="84" rx="18" fill="#e8edf1"/>
+    <rect x="896" y="224" width="84" height="84" rx="18" fill="#e8edf1"/>
+    <rect x="1000" y="224" width="84" height="84" rx="18" fill="#c9a86a"/>
+    <rect x="896" y="328" width="84" height="84" rx="18" fill="#40566e"/>
+    <rect x="1000" y="328" width="84" height="84" rx="18" fill="#7d9bb3"/>
+  </g>
+  <text x="96" y="150" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="bold" letter-spacing="6" fill="#a8bfd0">DECODE APPS · OPEN SOURCE</text>
+  <text x="96" y="262" font-family="Arial, Helvetica, sans-serif" font-size="84" font-weight="bold" fill="#eef1f3">Vinte e três apps.</text>
+  <text x="96" y="362" font-family="Arial, Helvetica, sans-serif" font-size="84" font-weight="bold" fill="#eef1f3">Uma suíte.</text>
+  <text x="96" y="440" font-family="Arial, Helvetica, sans-serif" font-size="32" fill="#c3d0dc">Criação e produtividade, grátis.</text>
+  <text x="96" y="488" font-family="Arial, Helvetica, sans-serif" font-size="32" fill="#c3d0dc">Instalados pelo Decode Launcher.</text>
+  <rect x="96" y="528" width="220" height="10" rx="5" fill="#c9a86a"/>
+</svg>

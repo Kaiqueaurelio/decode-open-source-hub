@@ -42,9 +42,13 @@ impl DecodeApp {
         format!("https://github.com/{}", self.repo)
     }
 
-    /// The app's page on decode-open-source-hub.vercel.app.
+    /// The app's card on decode-open-source-hub.vercel.app (`#card-decode-<slug>`).
     pub fn website(&self) -> String {
-        format!("https://decode-open-source-hub.vercel.app/#{}", self.id)
+        let slug = match self.id.strip_suffix("craft") {
+            Some(stem) => format!("decode-{stem}"),
+            None => self.id.to_string(),
+        };
+        format!("https://decode-open-source-hub.vercel.app/#card-{slug}")
     }
 
     /// Asset stems this app's releases may use, current first.
@@ -208,7 +212,7 @@ pub const SUITE: [DecodeApp; 13] = [
 ];
 
 /// Decode's website.
-pub const WEBSITE_URL: &str = "https://kaiqueaurelio.github.io/decode-open-source-hub/";
+pub const WEBSITE_URL: &str = "https://decode-open-source-hub.vercel.app/";
 /// The GitHub account every Decode App's repository lives under: the only one the launcher
 /// installs from, whatever the release feed says.
 pub const GITHUB_OWNER: &str = "Kaiqueaurelio";
@@ -304,7 +308,7 @@ mod tests {
         let pdf = DecodeApp::by_id("pdfcraft").unwrap();
         assert_eq!(pdf.stems().collect::<Vec<_>>(), ["pdfcraft", "printcraft"]);
         assert_eq!(pdf.names().collect::<Vec<_>>(), ["DecodePdf", "PdfCraft", "PrintCraft"]);
-        assert_eq!(pdf.website(), "https://decode-open-source-hub.vercel.app/#pdfcraft");
-        assert_eq!(DecodeApp::by_id("wordcraft").unwrap().website(), "https://decode-open-source-hub.vercel.app/#wordcraft");
+        assert_eq!(pdf.website(), "https://decode-open-source-hub.vercel.app/#card-decode-pdf");
+        assert_eq!(DecodeApp::by_id("wordcraft").unwrap().website(), "https://decode-open-source-hub.vercel.app/#card-decode-word");
     }
 }

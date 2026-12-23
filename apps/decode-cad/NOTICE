@@ -1,9 +1,14 @@
-Decode CAD — edição mantida pela Decode Analytics
-Copyright (c) 2026 Decode Analytics e colaboradores desta edição.
+Decode CAD — edição mantida pela Decode Analytics a partir do CADCraft.
+Copyright (c) 2026 ArtCraft Team and the CADCraft contributors (código original).
+Copyright (c) 2026 Decode Analytics (alterações e manutenção desta edição).
+Licenciado sob a MIT License ou a Apache License, Version 2.0, à sua escolha
+(LICENSE-MIT, LICENSE-APACHE), conforme os termos aplicáveis a cada componente.
 
-Este repositório é um fork de CADCraft e contém código e componentes cuja autoria, proveniência e licenças originais permanecem aplicáveis. A identificação Decode CAD descreve esta edição e sua distribuição; não substitui avisos de titulares de direitos sobre material derivado.
-
-Licenças gerais do projeto: MIT (LICENSE-MIT) e Apache License, Version 2.0 (LICENSE-APACHE), conforme os termos aplicáveis a cada componente. Leia os arquivos de licença antes de redistribuir.
+O nome, a palavra-marca e os logotipos Decode nos arquivos decode-* em
+docs/brand/ são marcas da Decode Analytics; não são open source e não estão
+cobertos pela licença acima. Eventuais arquivos artcraft-* ainda presentes em
+docs/brand/ são marcas da ArtCraft Team, não da Decode Analytics, não devem
+identificar esta edição e nada nesta edição sugere endosso da ArtCraft Team.
 
 Material de terceiros e dependências
 

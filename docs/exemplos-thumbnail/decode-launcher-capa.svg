@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" role="img" aria-label="Decode Launcher — capa de card">
+  <title>Decode Launcher — exemplo de capa flat de thumbnail (molde do padrão, sem marca de terceiro)</title>
+  <!-- Molde 16:10 (1280×800): fundo sólido dessaturado, ícone flat à esquerda,
+       nome e função dentro da caixa com margem segura. -->
+  <rect width="1280" height="800" fill="#22344a"/>
+  <rect x="96" y="96" width="1104" height="608" rx="32" fill="none" stroke="#40566e" stroke-width="3"/>
+  <g transform="translate(160,240) scale(2.5)">
+    <rect width="128" height="128" rx="28" fill="#2e4055"/>
+    <rect x="28" y="28" width="32" height="32" rx="8" fill="#7d9bb3"/>
+    <rect x="68" y="28" width="32" height="32" rx="8" fill="#e8edf1"/>
+    <rect x="28" y="68" width="32" height="32" rx="8" fill="#e8edf1"/>
+    <rect x="68" y="68" width="32" height="32" rx="8" fill="#c9a86a"/>
+    <path d="M76 92 L92 76 M80 76 H92 V88" fill="none" stroke="#2e4055" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="576" y="356" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="bold" letter-spacing="5" fill="#a8bfd0">DECODE APPS</text>
+  <text x="540" y="452" font-family="Arial, Helvetica, sans-serif" font-size="64" font-weight="bold" fill="#eef1f3">Decode Launcher</text>
+  <text x="576" y="528" font-family="Arial, Helvetica, sans-serif" font-size="36" fill="#c3d0dc">Instala e atualiza a suíte</text>
+  <rect x="576" y="568" width="180" height="10" rx="5" fill="#c9a86a"/>
+</svg>

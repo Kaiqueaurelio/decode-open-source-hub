@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Decode Photo">
+  <title>Decode Photo — amostra de ícone flat (proposta, aguardando aprovação)</title>
+  <rect width="128" height="128" rx="28" fill="#2e4055"/>
+  <!-- moldura de foto com montanha e sol -->
+  <rect x="26" y="30" width="76" height="68" rx="10" fill="none" stroke="#e8edf1" stroke-width="7"/>
+  <circle cx="82" cy="50" r="7" fill="#c9a86a"/>
+  <path d="M26 88 L52 60 L68 76 L80 64 L102 88" fill="none" stroke="#7d9bb3" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>
