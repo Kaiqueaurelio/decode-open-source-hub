@@ -1,4 +1,4 @@
-//! The Decode App Suite: the thirteen apps the launcher knows about.
+//! The Decode App Suite: the twenty apps the launcher knows about.
 //!
 //! The list is data so a later version can fetch it from an API; [`SUITE`] is the built-in copy.
 //!
@@ -77,7 +77,7 @@ const fn app(
 }
 
 /// The Decode App Suite, in display order matching decode-open-source-hub.vercel.app:
-pub const SUITE: [DecodeApp; 13] = [
+pub const SUITE: [DecodeApp; 20] = [
     DecodeApp {
         former_names: &["PhotoCraft"],
         ..app(
@@ -209,6 +209,13 @@ pub const SUITE: [DecodeApp; 13] = [
             "Kaiqueaurelio/decode-open-source-hub",
         )
     },
+    app("decode-ani", "Decode Ani", "2D animation", [[0xf9, 0x73, 0x16], [0xc2, 0x41, 0x0c], [0xfb, 0x92, 0x3c]], "Kaiqueaurelio/decode-ani"),
+    app("decode-texture", "Decode Texture", "3D texture painting", [[0x0e, 0xa5, 0xe9], [0x03, 0x69, 0xa1], [0x38, 0xbd, 0xf8]], "Kaiqueaurelio/decode-texture"),
+    app("decode-material", "Decode Material", "Procedural materials", [[0xb4, 0x53, 0x09], [0x92, 0x4d, 0x00], [0xf5, 0x9e, 0x0b]], "Kaiqueaurelio/decode-material"),
+    app("decode-anything", "Decode Anything", "Explore and build software", [[0x63, 0x66, 0xf1], [0x43, 0x38, 0xca], [0x81, 0x8c, 0xf8]], "Kaiqueaurelio/decode-anything"),
+    app("decode-loop", "Decode Loop", "Music production", [[0xdb, 0x27, 0x77], [0x9d, 0x17, 0x4d], [0xf4, 0x72, 0xb6]], "Kaiqueaurelio/decode-loop"),
+    app("decode-stencil", "Decode Stencil", "Cutting preparation", [[0x65, 0xa3, 0x0d], [0x3f, 0x62, 0x12], [0xa3, 0xe6, 0x35]], "Kaiqueaurelio/decode-stencil"),
+    app("decode-font", "Decode Font", "Font manager", [[0x94, 0xa3, 0xb8], [0x47, 0x55, 0x69], [0xcb, 0xd5, 0xe1]], "Kaiqueaurelio/decode-font"),
 ];
 
 /// Decode's website.
@@ -269,6 +276,13 @@ pub fn app_icon_png(id: &str) -> Option<&'static [u8]> {
         "cadcraft" => include_bytes!("../../../assets/app-icons/cadcraft.png"),
         "soundcraft" => include_bytes!("../../../assets/app-icons/soundcraft.png"),
         "figcraft" => include_bytes!("../../../assets/app-icons/figcraft.png"),
+        "decode-ani" => include_bytes!("../../../assets/app-icons/decode-ani.png"),
+        "decode-texture" => include_bytes!("../../../assets/app-icons/decode-texture.png"),
+        "decode-material" => include_bytes!("../../../assets/app-icons/decode-material.png"),
+        "decode-anything" => include_bytes!("../../../assets/app-icons/decode-anything.png"),
+        "decode-loop" => include_bytes!("../../../assets/app-icons/decode-loop.png"),
+        "decode-stencil" => include_bytes!("../../../assets/app-icons/decode-stencil.png"),
+        "decode-font" => include_bytes!("../../../assets/app-icons/decode-font.png"),
         _ => return None,
     })
 }
@@ -287,8 +301,8 @@ mod tests {
     }
 
     #[test]
-    fn suite_has_thirteen_apps_with_unique_ids() {
-        assert_eq!(SUITE.len(), 13);
+    fn suite_has_twenty_apps_with_unique_ids() {
+        assert_eq!(SUITE.len(), 20);
         let mut ids: Vec<_> = SUITE.iter().map(|a| a.id).collect();
         ids.sort_unstable();
         ids.dedup();
@@ -296,10 +310,12 @@ mod tests {
         for a in &SUITE {
             if a.id == "cadcraft" {
                 assert_eq!(a.repo, "Kaiqueaurelio/decodecad");
-            } else {
+            } else if a.id.starts_with("decode-") {
                 assert_eq!(a.repo, format!("Kaiqueaurelio/{}", a.id));
+            } else {
+                assert_eq!(a.repo, "Kaiqueaurelio/decode-open-source-hub");
+                assert_eq!(a.name.to_lowercase().replace("decode", "") + "craft", a.id);
             }
-            assert_eq!(a.name.to_lowercase().replace("decode", "") + "craft", a.id);
         }
     }
 

@@ -164,8 +164,8 @@ impl Platform {
     /// Package formats the launcher installs on this OS, in order of preference.
     pub fn default_kinds(self) -> &'static [PackageKind] {
         match self.os {
-            Os::Windows => &[PackageKind::Msi, PackageKind::PortableZip],
-            Os::MacOs => &[PackageKind::Dmg],
+            Os::Windows => &[PackageKind::Msi, PackageKind::PortableZip, PackageKind::TarGz],
+            Os::MacOs => &[PackageKind::Dmg, PackageKind::TarGz],
             Os::Linux => &[PackageKind::AppImage, PackageKind::TarGz],
             Os::FreeBsd => &[PackageKind::TarGz],
         }
@@ -174,8 +174,8 @@ impl Platform {
     /// Every format offered as a manual download on this OS (the web build's download menu).
     pub fn download_kinds(self) -> &'static [PackageKind] {
         match self.os {
-            Os::Windows => &[PackageKind::Msi, PackageKind::PortableZip],
-            Os::MacOs => &[PackageKind::Dmg],
+            Os::Windows => &[PackageKind::Msi, PackageKind::PortableZip, PackageKind::TarGz],
+            Os::MacOs => &[PackageKind::Dmg, PackageKind::TarGz],
             Os::Linux => &[PackageKind::AppImage, PackageKind::Deb, PackageKind::Rpm, PackageKind::ArchPkg, PackageKind::Flatpak, PackageKind::TarGz],
             Os::FreeBsd => &[PackageKind::TarGz],
         }
@@ -210,8 +210,20 @@ pub fn parse_asset_name(name: &str, stems: &[&str]) -> Option<AssetName> {
         let Some(rest) = base.strip_prefix(stem).and_then(|r| r.strip_prefix('-')) else { continue };
         // rest = <version>-<os>-<arch>; os and arch never contain '-', versions may.
         let mut parts = rest.rsplitn(3, '-');
-        let (arch, os, version) = (parts.next()?, parts.next()?, parts.next()?);
-        if crate::version::parse(version).is_none() || !version.starts_with(|c: char| c.is_ascii_digit()) {
+        let (arch, os, version) = match (parts.next(), parts.next(), parts.next()) {
+            (Some(arch), Some(os), Some(version)) => (arch, os, version),
+            // Versionless portable tarballs: decode-ani-linux-x86_64.tar.gz
+            _ => {
+                let mut p = rest.rsplitn(2, '-');
+                match (p.next(), p.next()) {
+                    (Some(arch), Some(os)) if matches!(os, "windows" | "macos" | "linux" | "freebsd") => (arch, os, ""),
+                    _ => continue,
+                }
+            }
+        };
+        if !version.is_empty()
+            && (crate::version::parse(version).is_none() || !version.starts_with(|c: char| c.is_ascii_digit()))
+        {
             continue;
         }
         return Some(AssetName { stem: (*stem).to_string(), version: version.to_string(), token: format!("{os}-{arch}"), kind });
@@ -345,6 +357,10 @@ mod tests {
         // DecodeFig also ships its collaboration server; that tarball is not the app.
         assert_eq!(parse_asset_name("figcraft-server-0.5.1-linux-x86_64.tar.gz", &["figcraft"]), None);
         assert!(parse_asset_name("figcraft-0.5.1-linux-x86_64.tar.gz", &["figcraft"]).is_some());
+        let n = parse_asset_name("decode-ani-linux-x86_64.tar.gz", &["decode-ani"]).unwrap();
+        assert_eq!((n.version.as_str(), n.token.as_str(), n.kind), ("", "linux-x86_64", PackageKind::TarGz));
+        let n = parse_asset_name("decode-loop-windows-x64.tar.gz", &["decode-loop"]).unwrap();
+        assert_eq!(n.token, "windows-x64");
     }
 
     #[test]
